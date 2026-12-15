@@ -112,9 +112,15 @@
           score.
         </p>
         <p>
-          Jev returned HTTP 400 on all 36 span cases in this setup. Latency
-          includes network time and follow-up calls. Hardware, concurrency and
-          timeouts vary.
+          All 36 span cases failed for D3 (HTTP 422) and Jev (HTTP 400). D3 used
+          the
+          <a
+            href="https://github.com/openguardrails/OpenGuardrailsBench/blob/main/D3.md"
+            target="_blank"
+            >27B W4A16-GPTQ checkpoint</a
+          >
+          on one RTX 4090. Latency includes network time and follow-up calls.
+          Hardware, concurrency and timeouts vary.
         </p>
         <p>
           These small synthetic tests have no independent human review. Use them
