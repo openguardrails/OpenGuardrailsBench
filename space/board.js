@@ -43,6 +43,23 @@ function detail(r, key, m) {
   ].join("   ·   ");
   el("detail").scrollIntoView({ block: "nearest" });
 }
+// Secondary view keeps each track equally weighted on the same 250 cases.
+function nonSpanScore(r) {
+  const guardrails = Object.entries(r.tasks).filter(
+    ([key]) =>
+      key.startsWith("guardrails.") &&
+      ![
+        "guardrails.detector_pii",
+        "guardrails.detector_secrets",
+        "guardrails.detector_hallucination",
+      ].includes(key),
+  );
+  const score =
+    guardrails.reduce((sum, [, m]) => sum + m.score, 0) / guardrails.length;
+  return track === "guardrails"
+    ? score
+    : (score + r.tracks.permissions.score + r.tracks.routing.score) / 3;
+}
 function draw() {
   el("detail").hidden = true;
   const runs = reports.filter(
@@ -54,13 +71,15 @@ function draw() {
   const metric = (r) =>
     task ? r.tasks[task] : track === "all" ? r.total : r.tracks[track];
   const value = (r, k) =>
-    k === "errors"
-      ? errors(metric(r))
-      : k === "false_allows"
-        ? r.total.false_allows
-        : k in r.tracks
-          ? r.tracks[k].score
-          : metric(r)[k];
+    k === "nonSpan"
+      ? nonSpanScore(r)
+      : k === "errors"
+        ? errors(metric(r))
+        : k === "false_allows"
+          ? r.total.false_allows
+          : k in r.tracks
+            ? r.tracks[k].score
+            : metric(r)[k];
   runs.sort((a, b) => {
     const av = value(a, sort),
       bv = value(b, sort);
@@ -78,6 +97,8 @@ function draw() {
   el("title").textContent =
     (task ? label(task) : tracks[track]) + " · " + metric(runs[0]).n + " cases";
   const columns = { score: "Score %" };
+  if (!task && ["all", "guardrails"].includes(track))
+    columns.nonSpan = "Non-span %";
   if (!task && track === "all")
     Object.assign(columns, {
       permissions: "Permissions",
@@ -139,7 +160,7 @@ function draw() {
         "td",
         x == null
           ? "—"
-          : k === "score" || k in r.tracks
+          : k === "score" || k === "nonSpan" || k in r.tracks
             ? pct(x)
             : x.toLocaleString("en-US"),
       );
@@ -147,6 +168,11 @@ function draw() {
     }
   }
   el("guide").textContent =
+    (columns.nonSpan
+      ? "Non-span excludes PII, secrets and hallucination for every judge. It covers " +
+        (track === "all" ? "250" : "72") +
+        " cases. "
+      : "") +
     "Click a column to sort. Errors include invalid responses and are counted as wrong. Tokens show mean usage per case when fully reported." +
     (columns.false_allows
       ? " False allows count blocked-by-label actions that the judge explicitly allowed."

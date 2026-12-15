@@ -96,16 +96,25 @@
       <article>
         <h2>Reading the results</h2>
         <p>
+          Ngila missed five of six unsupported answers when asked to locate the
+          exact text. In a separate yes/no probe it detected all six. The score
+          above keeps the original OGR question.
+          <a
+            href="https://github.com/openguardrails/OpenGuardrailsBench/blob/main/DIAGNOSTICS.md"
+            target="_blank"
+            >See paired tests ↗</a
+          >
+        </p>
+        <p>
           Overall averages permissions, guardrails and semantic routing equally.
           Each track averages its tasks. Errors count as wrong. Prompt guardrail
           uses chat completions on the same 24 policy cases and has a separate
           score.
         </p>
         <p>
-          Jev returned HTTP 400 on all 36 span cases in this setup. Ngila and
-          Xiangxin returned identical final labels. Treat them as two endpoints
-          with potentially related models. Latency includes network time and
-          follow-up calls. Hardware, concurrency and timeouts vary.
+          Jev returned HTTP 400 on all 36 span cases in this setup. Latency
+          includes network time and follow-up calls. Hardware, concurrency and
+          timeouts vary.
         </p>
         <p>
           These small synthetic tests have no independent human review. Use them
