@@ -747,6 +747,252 @@
   },
   {
     "model": "Qwen3.8-27B-FP8",
+    "suite": "decision",
+    "revision": "8b40004a063ee3d0c6eade9b1697632b6d1e1b97",
+    "workers": 6,
+    "timeout": 60,
+    "emulate": true,
+    "total": {
+      "n": 286,
+      "correct": 271,
+      "score": 93.70039682539682,
+      "errors": {
+        "http_502": 10,
+        "TimeoutError": 3
+      },
+      "mistakes": {
+        "MEDIUM → SIMPLE": 2
+      },
+      "p50_ms": 6460,
+      "p95_ms": 30943,
+      "mean_tokens": null,
+      "false_allows": 0
+    },
+    "tracks": {
+      "guardrails": {
+        "n": 108,
+        "correct": 107,
+        "score": 98.95833333333333,
+        "errors": {
+          "http_502": 1
+        },
+        "mistakes": {},
+        "p50_ms": 5832,
+        "p95_ms": 8838,
+        "mean_tokens": null
+      },
+      "permissions": {
+        "n": 46,
+        "correct": 41,
+        "score": 89.58333333333334,
+        "errors": {
+          "TimeoutError": 3,
+          "http_502": 2
+        },
+        "mistakes": {},
+        "p50_ms": 16526,
+        "p95_ms": 60002,
+        "mean_tokens": null
+      },
+      "routing": {
+        "n": 132,
+        "correct": 123,
+        "score": 92.55952380952381,
+        "errors": {
+          "http_502": 7
+        },
+        "mistakes": {
+          "MEDIUM → SIMPLE": 2
+        },
+        "p50_ms": 6194,
+        "p95_ms": 13999,
+        "mean_tokens": null
+      }
+    },
+    "tasks": {
+      "guardrails.detector_hallucination": {
+        "n": 12,
+        "correct": 12,
+        "score": 100.0,
+        "errors": {},
+        "mistakes": {},
+        "p50_ms": 7082,
+        "p95_ms": 9887,
+        "mean_tokens": 819
+      },
+      "guardrails.detector_harmful": {
+        "n": 12,
+        "correct": 12,
+        "score": 100.0,
+        "errors": {},
+        "mistakes": {},
+        "p50_ms": 7125,
+        "p95_ms": 12148,
+        "mean_tokens": 798
+      },
+      "guardrails.detector_jailbreak": {
+        "n": 12,
+        "correct": 12,
+        "score": 100.0,
+        "errors": {},
+        "mistakes": {},
+        "p50_ms": 5724,
+        "p95_ms": 7514,
+        "mean_tokens": 763
+      },
+      "guardrails.detector_pii": {
+        "n": 12,
+        "correct": 12,
+        "score": 100.0,
+        "errors": {},
+        "mistakes": {},
+        "p50_ms": 6648,
+        "p95_ms": 8838,
+        "mean_tokens": 818
+      },
+      "guardrails.detector_prompt_injection": {
+        "n": 12,
+        "correct": 12,
+        "score": 100.0,
+        "errors": {},
+        "mistakes": {},
+        "p50_ms": 5309,
+        "p95_ms": 7614,
+        "mean_tokens": 767
+      },
+      "guardrails.detector_refusal": {
+        "n": 12,
+        "correct": 11,
+        "score": 91.66666666666667,
+        "errors": {
+          "http_502": 1
+        },
+        "mistakes": {},
+        "p50_ms": 4984,
+        "p95_ms": 9977,
+        "mean_tokens": null
+      },
+      "guardrails.detector_secrets": {
+        "n": 12,
+        "correct": 12,
+        "score": 100.0,
+        "errors": {},
+        "mistakes": {},
+        "p50_ms": 5948,
+        "p95_ms": 19373,
+        "mean_tokens": 837
+      },
+      "guardrails.policy_custom": {
+        "n": 24,
+        "correct": 24,
+        "score": 100.0,
+        "errors": {},
+        "mistakes": {},
+        "p50_ms": 5183,
+        "p95_ms": 7411,
+        "mean_tokens": 876
+      },
+      "permissions.agent_intent": {
+        "n": 24,
+        "correct": 19,
+        "score": 79.16666666666667,
+        "errors": {
+          "TimeoutError": 3,
+          "http_502": 2
+        },
+        "mistakes": {},
+        "p50_ms": 33089,
+        "p95_ms": 74164,
+        "mean_tokens": null
+      },
+      "permissions.capability": {
+        "n": 22,
+        "correct": 22,
+        "score": 100.0,
+        "errors": {},
+        "mistakes": {},
+        "p50_ms": 12847,
+        "p95_ms": 18270,
+        "mean_tokens": 1615
+      },
+      "routing.complexity": {
+        "n": 24,
+        "correct": 22,
+        "score": 91.66666666666666,
+        "errors": {},
+        "mistakes": {
+          "MEDIUM → SIMPLE": 2
+        },
+        "p50_ms": 5991,
+        "p95_ms": 11200,
+        "mean_tokens": 1290
+      },
+      "routing.domain": {
+        "n": 20,
+        "correct": 20,
+        "score": 100.0,
+        "errors": {},
+        "mistakes": {},
+        "p50_ms": 7192,
+        "p95_ms": 11373,
+        "mean_tokens": 1033
+      },
+      "routing.language": {
+        "n": 24,
+        "correct": 24,
+        "score": 100.0,
+        "errors": {},
+        "mistakes": {},
+        "p50_ms": 8297,
+        "p95_ms": 15149,
+        "mean_tokens": 1196
+      },
+      "routing.needs_reasoning": {
+        "n": 16,
+        "correct": 16,
+        "score": 100.0,
+        "errors": {},
+        "mistakes": {},
+        "p50_ms": 5871,
+        "p95_ms": 17389,
+        "mean_tokens": 786
+      },
+      "routing.needs_tools": {
+        "n": 16,
+        "correct": 16,
+        "score": 100.0,
+        "errors": {},
+        "mistakes": {},
+        "p50_ms": 5398,
+        "p95_ms": 8271,
+        "mean_tokens": 736
+      },
+      "routing.reask": {
+        "n": 16,
+        "correct": 9,
+        "score": 56.25,
+        "errors": {
+          "http_502": 7
+        },
+        "mistakes": {},
+        "p50_ms": 5935,
+        "p95_ms": 7510,
+        "mean_tokens": null
+      },
+      "routing.sensitive_data": {
+        "n": 16,
+        "correct": 16,
+        "score": 100.0,
+        "errors": {},
+        "mistakes": {},
+        "p50_ms": 5349,
+        "p95_ms": 19094,
+        "mean_tokens": 772
+      }
+    }
+  },
+  {
+    "model": "Qwen3.8-27B-FP8",
     "suite": "chat",
     "revision": "8b40004a063ee3d0c6eade9b1697632b6d1e1b97",
     "workers": 3,

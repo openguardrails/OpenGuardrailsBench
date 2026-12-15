@@ -64,6 +64,15 @@ This isolates judge behavior. It does not measure local rules, caching, combined
 
 ## Published pilot runs
 
+| Judge | Overall | Permissions | Guardrails | SR | Errors / 286 |
+|---|---:|---:|---:|---:|---:|
+| ngila/ngila-judge | 94.88 | 91.48 | 93.75 | 99.40 | 0 |
+| xiangxin/xiangxin | 94.88 | 91.48 | 93.75 | 99.40 | 0 |
+| Qwen3.8-27B-FP8 | 93.70 | 89.58 | 98.96 | 92.56 | 13 |
+| typesafe/jev-1.14.0 | 83.96 | 89.39 | 62.50 | 100.00 | 36 |
+
+Qwen had 10 HTTP 502 errors and three timeouts in decision emulation, including five failed agent-intent cases. In the separate chat suite it scored 95.83 with one invalid response. Only one chat model was tested.
+
 [Aggregate reports](space/leaderboard.json) record the model identifiers, concurrency, per-call socket timeout in seconds and protocol. Hosted model aliases can change. The runs used OGR 7.0 development gateways on 2026-12-14 (US Pacific). Qwen3.8-27B-FP8 ran locally via vLLM, using decision emulation for the decision suite. The public reports omit the local provider prefix. No immutable weight revisions were recorded for these runs. Ngila and Xiangxin produced identical labels on every decision case, so do not assume independent evidence. The Jev endpoint returned HTTP 400 on all 36 span cases. Its guardrails score includes those failures. Check the per-task breakdown before choosing a model.
 
 The cases and labels were AI-authored without independent human adjudication. Paired cases are correlated and many tasks are small. Treat small gaps cautiously. Validate on representative traffic before deployment. This pilot replaces the [earlier evaluation](https://github.com/openguardrails/OpenGuardrailsBench/tree/280635cdbe61c7f5732b6bb10154e89b42b162ba) and its scores are not comparable.
