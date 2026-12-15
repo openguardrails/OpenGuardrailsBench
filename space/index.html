@@ -96,6 +96,14 @@
       <article>
         <h2>Reading the results</h2>
         <p>
+          <a
+            href="https://github.com/openguardrails/OpenGuardrailsBench/blob/main/DIAGNOSTICS.md#tool-permissions-and-routing"
+            target="_blank"
+            >Compare D3 and Ngila on the five cases that explain their
+            permission and routing scores ↗</a
+          >
+        </p>
+        <p>
           Ngila missed five of six unsupported answers when asked to locate the
           exact text. In a separate yes/no probe it detected all six. The score
           above keeps the original OGR question.
@@ -112,8 +120,8 @@
           score.
         </p>
         <p>
-          All 36 span cases failed for D3 (HTTP 422) and Jev (HTTP 400). D3 used
-          the
+          D3 does not support span questions (HTTP 422). Jev returned HTTP 400
+          for all 36 span cases. Failed calls receive zero credit. D3 used the
           <a
             href="https://github.com/openguardrails/OpenGuardrailsBench/blob/main/D3.md"
             target="_blank"

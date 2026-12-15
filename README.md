@@ -64,18 +64,20 @@ This isolates judge behavior. It does not measure local rules, caching, combined
 
 ## Interpreting differences
 
-The leaderboard also shows **Non-span %**. This comparison excludes the same 36 PII, secrets and hallucination cases for every model. It keeps all 46 permissions, 72 other guardrails and 132 SR cases. It uses the same equal track and task weights. A high non-span score cannot establish support for text extraction.
+**Span support** is part of the full evaluation. All 36 PII, secret and hallucination cases count. D3 explicitly rejected the span question type. Jev returned a generic HTTP 400 on every span request. A failed request earns zero credit. The leaderboard distinguishes unsupported questions and failed calls from valid incorrect predictions.
+
+[Permission and routing case review](DIAGNOSTICS.md#tool-permissions-and-routing) compares the actual differences between D3 and Ngila.
 
 [Ngila diagnostics](DIAGNOSTICS.md) explain the difference between detecting an unsupported answer and locating specific unsupported text. These are separate experiments and do not change the official prompt or labels.
 
 ## Published pilot runs
 
-| Judge | Overall | Non-span | Permissions | Guardrails | SR | Errors / 286 |
-|---|---:|---:|---:|---:|---:|---:|
-| ngila/ngila-judge | 94.88 | 96.96 | 91.48 | 93.75 | 99.40 | 0 |
-| Qwen3.8-27B-FP8 | 93.70 | 93.49 | 89.58 | 98.96 | 92.56 | 13 |
-| vllm-sr/d3-W4A16-GPTQ | 86.46 | 98.75 | 97.92 | 61.46 | 100.00 | 36 |
-| typesafe/jev-1.14.0 | 83.96 | 96.46 | 89.39 | 62.50 | 100.00 | 36 |
+| Judge | Overall | Span support | Permissions | Guardrails | SR | Errors / 286 |
+|---|---:|---|---:|---:|---:|---:|
+| ngila/ngila-judge | 94.88 | Supported | 91.48 | 93.75 | 99.40 | 0 |
+| Qwen3.8-27B-FP8 | 93.70 | Emulated | 89.58 | 98.96 | 92.56 | 13 |
+| vllm-sr/d3-W4A16-GPTQ | 86.46 | Unsupported | 97.92 | 61.46 | 100.00 | 36 |
+| typesafe/jev-1.14.0 | 83.96 | All failed | 89.39 | 62.50 | 100.00 | 36 |
 
 Qwen had 10 HTTP 502 errors and three timeouts in decision emulation, including five failed agent-intent cases. In the separate chat suite it scored 95.83 with one invalid response. Only one chat model was tested.
 

@@ -43,22 +43,27 @@ function detail(r, key, m) {
   ].join("   ·   ");
   el("detail").scrollIntoView({ block: "nearest" });
 }
-// Secondary view keeps each track equally weighted on the same 250 cases.
-function nonSpanScore(r) {
-  const guardrails = Object.entries(r.tasks).filter(
-    ([key]) =>
-      key.startsWith("guardrails.") &&
-      ![
-        "guardrails.detector_pii",
-        "guardrails.detector_secrets",
-        "guardrails.detector_hallucination",
-      ].includes(key),
-  );
-  const score =
-    guardrails.reduce((sum, [, m]) => sum + m.score, 0) / guardrails.length;
-  return track === "guardrails"
-    ? score
-    : (score + r.tracks.permissions.score + r.tracks.routing.score) / 3;
+const spanTasks = new Set([
+  "guardrails.detector_pii",
+  "guardrails.detector_secrets",
+  "guardrails.detector_hallucination",
+]);
+
+function spanStatus(r) {
+  const tasks = [...spanTasks].map((key) => r.tasks[key]);
+  const failed = tasks.reduce((n, m) => n + errors(m), 0);
+  if (!failed) return r.emulate ? "Emulated" : "Supported";
+  if (tasks.every((m) => errors(m) === m.n)) {
+    // This deployment explicitly reported its supported types. HTTP errors alone are inconclusive.
+    if (
+      !r.local &&
+      r.model === "vllm-sr/d3-W4A16-GPTQ" &&
+      tasks.every((m) => m.errors.http_422 === m.n)
+    )
+      return "Unsupported";
+    return "All failed";
+  }
+  return "Partial";
 }
 function draw() {
   el("detail").hidden = true;
@@ -71,8 +76,8 @@ function draw() {
   const metric = (r) =>
     task ? r.tasks[task] : track === "all" ? r.total : r.tracks[track];
   const value = (r, k) =>
-    k === "nonSpan"
-      ? nonSpanScore(r)
+    k === "span"
+      ? spanStatus(r)
       : k === "errors"
         ? errors(metric(r))
         : k === "false_allows"
@@ -85,7 +90,7 @@ function draw() {
       bv = value(b, sort);
     if (av == null || bv == null)
       return Number(av == null) - Number(bv == null);
-    return direction * (av - bv);
+    return direction * (sort === "span" ? av.localeCompare(bv) : av - bv);
   });
   for (const b of el("tabs").children)
     b.setAttribute("aria-pressed", b.textContent === tracks[track]);
@@ -97,8 +102,8 @@ function draw() {
   el("title").textContent =
     (task ? label(task) : tracks[track]) + " · " + metric(runs[0]).n + " cases";
   const columns = { score: "Score %" };
-  if (!task && ["all", "guardrails"].includes(track))
-    columns.nonSpan = "Non-span %";
+  if ((!task && ["all", "guardrails"].includes(track)) || spanTasks.has(task))
+    columns.span = "Span support";
   if (!task && track === "all")
     Object.assign(columns, {
       permissions: "Permissions",
@@ -155,12 +160,24 @@ function draw() {
     );
     for (const k of Object.keys(columns)) {
       const x = value(r, k);
+      if (k === "span") {
+        add(row, "td", x);
+        continue;
+      }
+      if (
+        spanTasks.has(task) &&
+        k === "score" &&
+        errors(metric(r)) === metric(r).n
+      ) {
+        add(row, "td", "—");
+        continue;
+      }
       const cell = add(
         row,
         "td",
         x == null
           ? "—"
-          : k === "score" || k === "nonSpan" || k in r.tracks
+          : k === "score" || k in r.tracks
             ? pct(x)
             : x.toLocaleString("en-US"),
       );
@@ -168,10 +185,8 @@ function draw() {
     }
   }
   el("guide").textContent =
-    (columns.nonSpan
-      ? "Non-span excludes PII, secrets and hallucination for every judge. It covers " +
-        (track === "all" ? "250" : "72") +
-        " cases. "
+    (columns.span
+      ? "Span tasks require matching text for PII, secrets and unsupported claims. All 36 cases count toward the full score. "
       : "") +
     "Click a column to sort. Errors include invalid responses and are counted as wrong. Tokens show mean usage per case when fully reported." +
     (columns.false_allows
@@ -184,14 +199,34 @@ function draw() {
   for (const r of runs) add(head, "th", r.model + (r.local ? " (local)" : ""));
   for (const k of task ? [task] : keys) {
     const tr = add(matrix, "tr");
-    add(tr, "td", label(k) + " · " + runs[0].tasks[k].n);
+    add(
+      tr,
+      "td",
+      label(k) +
+        (spanTasks.has(k) ? " · span" : "") +
+        " · " +
+        runs[0].tasks[k].n,
+    );
     for (const r of runs) {
       const m = r.tasks[k];
-      const b = add(add(tr, "td"), "button", pct(m.score));
+      const unavailable = spanTasks.has(k) && errors(m) === m.n;
+      const b = add(
+        add(tr, "td"),
+        "button",
+        unavailable
+          ? spanStatus(r) === "Unsupported"
+            ? "Unsupported"
+            : "Failed"
+          : pct(m.score),
+      );
       b.style.background =
         m.score < 65
           ? "#fce3d4"
           : "hsl(162 50% " + (98 - (m.score - 65) * 0.72) + "%)";
+      if (unavailable) {
+        b.style.width = "auto";
+        b.style.background = "#eef1f3";
+      }
       b.title = m.correct + "/" + m.n + " correct · " + errors(m) + " errors";
       b.onclick = () => detail(r, k, m);
     }
