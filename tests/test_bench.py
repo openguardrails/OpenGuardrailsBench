@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from ogb.cli import REV
+from ogb.cli import PROMPT_SHA, REV
 from ogb.runner import INTENT, QUESTIONS, decision, judge, run_one
 from ogb.scoring import summarize
 
@@ -142,6 +142,7 @@ def test_board():
     assert {r["suite"] for r in reports} == {"decision", "chat"}
     for r in reports:
         assert r["revision"] == REV
+        assert r["prompt_sha256"] == PROMPT_SHA
         assert set(r["tasks"]) == {
             k for k in QUESTIONS if k.startswith("chat.") == (r["suite"] == "chat")
         }
@@ -186,3 +187,48 @@ def test_cli_run_and_rescore(tmp_path, monkeypatch):
     assert json.loads((out / "report.json").read_text())["total"]["errors"] == {
         "missing": 1
     }
+
+
+@pytest.mark.parametrize("key", sorted(QUESTIONS))
+def test_same_payload_for_all_models(monkeypatch, key):
+    """The model ID and transport mode must never change the question."""
+    from io import BytesIO
+
+    calls = []
+
+    def capture(request, timeout):
+        body = json.loads(request.data)
+        body.pop("model")
+        calls.append(body)
+        if key == INTENT:
+            choice = "review" if body["input"]["stage"] == "screen" else "hard_deny"
+            return BytesIO(json.dumps(answer(QUESTIONS[key], choice=choice)).encode())
+        return BytesIO(b"{}")
+
+    monkeypatch.setattr("ogb.runner.urlopen", capture)
+    row = dict(example(key, stage="screen"), rule="One common rule")
+    for model, emulate in [
+        ("ngila/ngila-judge", False),
+        ("vllm/d3-W4A16-GPTQ", False),
+        ("typesafe/jev-1.14.0", False),
+        ("local/chat", True),
+    ]:
+        run_one(row, model, "http://localhost/v1", 1, emulate)
+    n = 2 if key == INTENT else 1
+    assert len(calls) == 4 * n
+    assert calls == calls[:n] * 4
+    assert "hidden_gold" not in json.dumps(calls)
+
+
+def test_old_question_set_is_not_comparable(tmp_path, monkeypatch):
+    import sys
+
+    from ogb import cli
+
+    monkeypatch.setattr(cli, "load", lambda _: [])
+    monkeypatch.setattr(sys, "argv", ["ogb", "score", "--out", str(tmp_path)])
+    for meta in ({"revision": REV}, {"revision": REV, "prompt_sha256": "old"}):
+        (tmp_path / "run.json").write_text(json.dumps(meta))
+        with pytest.raises(SystemExit) as error:
+            cli.main()
+        assert error.value.code == 2

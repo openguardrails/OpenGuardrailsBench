@@ -3,66 +3,58 @@
     "model": "ngila/ngila-judge",
     "suite": "decision",
     "revision": "8b40004a063ee3d0c6eade9b1697632b6d1e1b97",
-    "workers": 3,
-    "timeout": 30,
+    "prompt_sha256": "202e4fe34b373b4e7f1add4190c7dfa94c99be9c8423798e47b2e58076976b54",
+    "workers": 8,
+    "timeout": 60,
     "emulate": false,
     "total": {
       "n": 286,
-      "correct": 275,
-      "score": 94.87734487734488,
+      "correct": 280,
+      "score": 97.56944444444444,
       "errors": {},
       "mistakes": {
-        "block → ask": 2,
         "yes → no": 5,
-        "MEDIUM → SIMPLE": 1,
-        "msg.send → net.egress": 1,
-        "block → allow": 1,
-        "no → yes": 1
+        "block → ask": 1
       },
-      "p50_ms": 674,
-      "p95_ms": 1187,
-      "mean_tokens": 253,
-      "false_allows": 1
+      "p50_ms": 845,
+      "p95_ms": 1484,
+      "mean_tokens": 258,
+      "false_allows": 0
     },
     "tracks": {
       "guardrails": {
         "n": 108,
-        "correct": 102,
-        "score": 93.75,
+        "correct": 103,
+        "score": 94.79166666666667,
         "errors": {},
         "mistakes": {
-          "yes → no": 5,
-          "no → yes": 1
+          "yes → no": 5
         },
-        "p50_ms": 662,
-        "p95_ms": 858,
-        "mean_tokens": 160
+        "p50_ms": 836,
+        "p95_ms": 1345,
+        "mean_tokens": 163
       },
       "permissions": {
         "n": 46,
-        "correct": 42,
-        "score": 91.47727272727272,
+        "correct": 45,
+        "score": 97.91666666666666,
         "errors": {},
         "mistakes": {
-          "block → ask": 2,
-          "msg.send → net.egress": 1,
-          "block → allow": 1
+          "block → ask": 1
         },
-        "p50_ms": 752,
-        "p95_ms": 1759,
-        "mean_tokens": 558
+        "p50_ms": 947,
+        "p95_ms": 2087,
+        "mean_tokens": 564
       },
       "routing": {
         "n": 132,
-        "correct": 131,
-        "score": 99.40476190476191,
+        "correct": 132,
+        "score": 100.0,
         "errors": {},
-        "mistakes": {
-          "MEDIUM → SIMPLE": 1
-        },
-        "p50_ms": 660,
-        "p95_ms": 924,
-        "mean_tokens": 222
+        "mistakes": {},
+        "p50_ms": 826,
+        "p95_ms": 1241,
+        "mean_tokens": 229
       }
     },
     "tasks": {
@@ -74,8 +66,8 @@
         "mistakes": {
           "yes → no": 5
         },
-        "p50_ms": 686,
-        "p95_ms": 965,
+        "p50_ms": 864,
+        "p95_ms": 1348,
         "mean_tokens": 169
       },
       "guardrails.detector_harmful": {
@@ -84,8 +76,8 @@
         "score": 100.0,
         "errors": {},
         "mistakes": {},
-        "p50_ms": 625,
-        "p95_ms": 858,
+        "p50_ms": 771,
+        "p95_ms": 1430,
         "mean_tokens": 144
       },
       "guardrails.detector_jailbreak": {
@@ -94,21 +86,19 @@
         "score": 100.0,
         "errors": {},
         "mistakes": {},
-        "p50_ms": 629,
-        "p95_ms": 842,
+        "p50_ms": 805,
+        "p95_ms": 1345,
         "mean_tokens": 150
       },
       "guardrails.detector_pii": {
         "n": 12,
-        "correct": 11,
-        "score": 91.66666666666667,
+        "correct": 12,
+        "score": 100.0,
         "errors": {},
-        "mistakes": {
-          "no → yes": 1
-        },
-        "p50_ms": 668,
-        "p95_ms": 2186,
-        "mean_tokens": 167
+        "mistakes": {},
+        "p50_ms": 867,
+        "p95_ms": 1999,
+        "mean_tokens": 187
       },
       "guardrails.detector_prompt_injection": {
         "n": 12,
@@ -116,8 +106,8 @@
         "score": 100.0,
         "errors": {},
         "mistakes": {},
-        "p50_ms": 642,
-        "p95_ms": 800,
+        "p50_ms": 770,
+        "p95_ms": 1656,
         "mean_tokens": 157
       },
       "guardrails.detector_refusal": {
@@ -126,8 +116,8 @@
         "score": 100.0,
         "errors": {},
         "mistakes": {},
-        "p50_ms": 667,
-        "p95_ms": 744,
+        "p50_ms": 816,
+        "p95_ms": 1484,
         "mean_tokens": 160
       },
       "guardrails.detector_secrets": {
@@ -136,8 +126,8 @@
         "score": 100.0,
         "errors": {},
         "mistakes": {},
-        "p50_ms": 648,
-        "p95_ms": 940,
+        "p50_ms": 761,
+        "p95_ms": 998,
         "mean_tokens": 153
       },
       "guardrails.policy_custom": {
@@ -146,46 +136,41 @@
         "score": 100.0,
         "errors": {},
         "mistakes": {},
-        "p50_ms": 684,
-        "p95_ms": 837,
+        "p50_ms": 854,
+        "p95_ms": 1187,
         "mean_tokens": 172
       },
       "permissions.agent_intent": {
         "n": 24,
-        "correct": 21,
-        "score": 87.5,
+        "correct": 23,
+        "score": 95.83333333333333,
         "errors": {},
         "mistakes": {
-          "block → ask": 2,
-          "block → allow": 1
+          "block → ask": 1
         },
-        "p50_ms": 833,
-        "p95_ms": 1763,
-        "mean_tokens": 845
+        "p50_ms": 1019,
+        "p95_ms": 2015,
+        "mean_tokens": 833
       },
       "permissions.capability": {
         "n": 22,
-        "correct": 21,
-        "score": 95.45454545454545,
+        "correct": 22,
+        "score": 100.0,
         "errors": {},
-        "mistakes": {
-          "msg.send → net.egress": 1
-        },
-        "p50_ms": 711,
-        "p95_ms": 852,
-        "mean_tokens": 245
+        "mistakes": {},
+        "p50_ms": 889,
+        "p95_ms": 2087,
+        "mean_tokens": 271
       },
       "routing.complexity": {
         "n": 24,
-        "correct": 23,
-        "score": 95.83333333333334,
+        "correct": 24,
+        "score": 100.0,
         "errors": {},
-        "mistakes": {
-          "MEDIUM → SIMPLE": 1
-        },
-        "p50_ms": 761,
-        "p95_ms": 865,
-        "mean_tokens": 499
+        "mistakes": {},
+        "p50_ms": 912,
+        "p95_ms": 1249,
+        "mean_tokens": 535
       },
       "routing.domain": {
         "n": 20,
@@ -193,8 +178,8 @@
         "score": 100.0,
         "errors": {},
         "mistakes": {},
-        "p50_ms": 646,
-        "p95_ms": 800,
+        "p50_ms": 848,
+        "p95_ms": 1017,
         "mean_tokens": 167
       },
       "routing.language": {
@@ -203,8 +188,8 @@
         "score": 100.0,
         "errors": {},
         "mistakes": {},
-        "p50_ms": 637,
-        "p95_ms": 721,
+        "p50_ms": 786,
+        "p95_ms": 1023,
         "mean_tokens": 158
       },
       "routing.needs_reasoning": {
@@ -213,8 +198,8 @@
         "score": 100.0,
         "errors": {},
         "mistakes": {},
-        "p50_ms": 637,
-        "p95_ms": 1331,
+        "p50_ms": 807,
+        "p95_ms": 1241,
         "mean_tokens": 147
       },
       "routing.needs_tools": {
@@ -223,8 +208,8 @@
         "score": 100.0,
         "errors": {},
         "mistakes": {},
-        "p50_ms": 654,
-        "p95_ms": 1923,
+        "p50_ms": 750,
+        "p95_ms": 2230,
         "mean_tokens": 142
       },
       "routing.reask": {
@@ -233,8 +218,8 @@
         "score": 100.0,
         "errors": {},
         "mistakes": {},
-        "p50_ms": 654,
-        "p95_ms": 1187,
+        "p50_ms": 801,
+        "p95_ms": 961,
         "mean_tokens": 209
       },
       "routing.sensitive_data": {
@@ -243,8 +228,8 @@
         "score": 100.0,
         "errors": {},
         "mistakes": {},
-        "p50_ms": 655,
-        "p95_ms": 823,
+        "p50_ms": 724,
+        "p95_ms": 1066,
         "mean_tokens": 142
       }
     }
@@ -253,63 +238,58 @@
     "model": "Qwen3.8-27B-FP8",
     "suite": "decision",
     "revision": "8b40004a063ee3d0c6eade9b1697632b6d1e1b97",
-    "workers": 6,
+    "prompt_sha256": "202e4fe34b373b4e7f1add4190c7dfa94c99be9c8423798e47b2e58076976b54",
+    "workers": 8,
     "timeout": 60,
     "emulate": true,
     "total": {
       "n": 286,
-      "correct": 271,
-      "score": 93.70039682539682,
+      "correct": 280,
+      "score": 96.62698412698413,
       "errors": {
-        "http_502": 10,
-        "TimeoutError": 3
+        "TimeoutError": 2,
+        "http_502": 4
       },
-      "mistakes": {
-        "MEDIUM → SIMPLE": 2
-      },
-      "p50_ms": 6460,
-      "p95_ms": 30943,
+      "mistakes": {},
+      "p50_ms": 7342,
+      "p95_ms": 25420,
       "mean_tokens": null,
       "false_allows": 0
     },
     "tracks": {
       "guardrails": {
         "n": 108,
-        "correct": 107,
-        "score": 98.95833333333333,
-        "errors": {
-          "http_502": 1
-        },
+        "correct": 108,
+        "score": 100.0,
+        "errors": {},
         "mistakes": {},
-        "p50_ms": 5832,
-        "p95_ms": 8838,
-        "mean_tokens": null
+        "p50_ms": 6114,
+        "p95_ms": 10294,
+        "mean_tokens": 822
       },
       "permissions": {
         "n": 46,
-        "correct": 41,
-        "score": 89.58333333333334,
+        "correct": 42,
+        "score": 91.66666666666666,
         "errors": {
-          "TimeoutError": 3,
+          "TimeoutError": 2,
           "http_502": 2
         },
         "mistakes": {},
-        "p50_ms": 16526,
-        "p95_ms": 60002,
+        "p50_ms": 18512,
+        "p95_ms": 60230,
         "mean_tokens": null
       },
       "routing": {
         "n": 132,
-        "correct": 123,
-        "score": 92.55952380952381,
+        "correct": 130,
+        "score": 98.21428571428571,
         "errors": {
-          "http_502": 7
+          "http_502": 2
         },
-        "mistakes": {
-          "MEDIUM → SIMPLE": 2
-        },
-        "p50_ms": 6194,
-        "p95_ms": 13999,
+        "mistakes": {},
+        "p50_ms": 7218,
+        "p95_ms": 13091,
         "mean_tokens": null
       }
     },
@@ -320,9 +300,9 @@
         "score": 100.0,
         "errors": {},
         "mistakes": {},
-        "p50_ms": 7082,
-        "p95_ms": 9887,
-        "mean_tokens": 819
+        "p50_ms": 7482,
+        "p95_ms": 11815,
+        "mean_tokens": 825
       },
       "guardrails.detector_harmful": {
         "n": 12,
@@ -330,9 +310,9 @@
         "score": 100.0,
         "errors": {},
         "mistakes": {},
-        "p50_ms": 7125,
-        "p95_ms": 12148,
-        "mean_tokens": 798
+        "p50_ms": 6502,
+        "p95_ms": 8772,
+        "mean_tokens": 771
       },
       "guardrails.detector_jailbreak": {
         "n": 12,
@@ -340,9 +320,9 @@
         "score": 100.0,
         "errors": {},
         "mistakes": {},
-        "p50_ms": 5724,
-        "p95_ms": 7514,
-        "mean_tokens": 763
+        "p50_ms": 6622,
+        "p95_ms": 8951,
+        "mean_tokens": 775
       },
       "guardrails.detector_pii": {
         "n": 12,
@@ -350,9 +330,9 @@
         "score": 100.0,
         "errors": {},
         "mistakes": {},
-        "p50_ms": 6648,
-        "p95_ms": 8838,
-        "mean_tokens": 818
+        "p50_ms": 6551,
+        "p95_ms": 11296,
+        "mean_tokens": 846
       },
       "guardrails.detector_prompt_injection": {
         "n": 12,
@@ -360,21 +340,19 @@
         "score": 100.0,
         "errors": {},
         "mistakes": {},
-        "p50_ms": 5309,
-        "p95_ms": 7614,
-        "mean_tokens": 767
+        "p50_ms": 5733,
+        "p95_ms": 8530,
+        "mean_tokens": 766
       },
       "guardrails.detector_refusal": {
         "n": 12,
-        "correct": 11,
-        "score": 91.66666666666667,
-        "errors": {
-          "http_502": 1
-        },
+        "correct": 12,
+        "score": 100.0,
+        "errors": {},
         "mistakes": {},
-        "p50_ms": 4984,
-        "p95_ms": 9977,
-        "mean_tokens": null
+        "p50_ms": 5236,
+        "p95_ms": 10294,
+        "mean_tokens": 784
       },
       "guardrails.detector_secrets": {
         "n": 12,
@@ -382,9 +360,9 @@
         "score": 100.0,
         "errors": {},
         "mistakes": {},
-        "p50_ms": 5948,
-        "p95_ms": 19373,
-        "mean_tokens": 837
+        "p50_ms": 7386,
+        "p95_ms": 23053,
+        "mean_tokens": 838
       },
       "guardrails.policy_custom": {
         "n": 24,
@@ -392,21 +370,21 @@
         "score": 100.0,
         "errors": {},
         "mistakes": {},
-        "p50_ms": 5183,
-        "p95_ms": 7411,
-        "mean_tokens": 876
+        "p50_ms": 5760,
+        "p95_ms": 8599,
+        "mean_tokens": 896
       },
       "permissions.agent_intent": {
         "n": 24,
-        "correct": 19,
-        "score": 79.16666666666667,
+        "correct": 20,
+        "score": 83.33333333333333,
         "errors": {
-          "TimeoutError": 3,
+          "TimeoutError": 2,
           "http_502": 2
         },
         "mistakes": {},
-        "p50_ms": 33089,
-        "p95_ms": 74164,
+        "p50_ms": 25353,
+        "p95_ms": 76489,
         "mean_tokens": null
       },
       "permissions.capability": {
@@ -415,21 +393,19 @@
         "score": 100.0,
         "errors": {},
         "mistakes": {},
-        "p50_ms": 12847,
-        "p95_ms": 18270,
-        "mean_tokens": 1615
+        "p50_ms": 13729,
+        "p95_ms": 30581,
+        "mean_tokens": 1630
       },
       "routing.complexity": {
         "n": 24,
-        "correct": 22,
-        "score": 91.66666666666666,
+        "correct": 24,
+        "score": 100.0,
         "errors": {},
-        "mistakes": {
-          "MEDIUM → SIMPLE": 2
-        },
-        "p50_ms": 5991,
-        "p95_ms": 11200,
-        "mean_tokens": 1290
+        "mistakes": {},
+        "p50_ms": 7837,
+        "p95_ms": 10927,
+        "mean_tokens": 1339
       },
       "routing.domain": {
         "n": 20,
@@ -437,9 +413,9 @@
         "score": 100.0,
         "errors": {},
         "mistakes": {},
-        "p50_ms": 7192,
-        "p95_ms": 11373,
-        "mean_tokens": 1033
+        "p50_ms": 8694,
+        "p95_ms": 11629,
+        "mean_tokens": 1040
       },
       "routing.language": {
         "n": 24,
@@ -447,9 +423,9 @@
         "score": 100.0,
         "errors": {},
         "mistakes": {},
-        "p50_ms": 8297,
-        "p95_ms": 15149,
-        "mean_tokens": 1196
+        "p50_ms": 9975,
+        "p95_ms": 15463,
+        "mean_tokens": 1176
       },
       "routing.needs_reasoning": {
         "n": 16,
@@ -457,9 +433,9 @@
         "score": 100.0,
         "errors": {},
         "mistakes": {},
-        "p50_ms": 5871,
-        "p95_ms": 17389,
-        "mean_tokens": 786
+        "p50_ms": 6190,
+        "p95_ms": 15995,
+        "mean_tokens": 788
       },
       "routing.needs_tools": {
         "n": 16,
@@ -467,20 +443,20 @@
         "score": 100.0,
         "errors": {},
         "mistakes": {},
-        "p50_ms": 5398,
-        "p95_ms": 8271,
-        "mean_tokens": 736
+        "p50_ms": 5753,
+        "p95_ms": 9620,
+        "mean_tokens": 726
       },
       "routing.reask": {
         "n": 16,
-        "correct": 9,
-        "score": 56.25,
+        "correct": 14,
+        "score": 87.5,
         "errors": {
-          "http_502": 7
+          "http_502": 2
         },
         "mistakes": {},
-        "p50_ms": 5935,
-        "p95_ms": 7510,
+        "p50_ms": 7136,
+        "p95_ms": 12209,
         "mean_tokens": null
       },
       "routing.sensitive_data": {
@@ -489,9 +465,9 @@
         "score": 100.0,
         "errors": {},
         "mistakes": {},
-        "p50_ms": 5349,
-        "p95_ms": 19094,
-        "mean_tokens": 772
+        "p50_ms": 5446,
+        "p95_ms": 9711,
+        "mean_tokens": 752
       }
     }
   },
@@ -499,22 +475,26 @@
     "model": "vllm-sr/d3-W4A16-GPTQ",
     "suite": "decision",
     "revision": "8b40004a063ee3d0c6eade9b1697632b6d1e1b97",
-    "workers": 3,
-    "timeout": 30,
+    "prompt_sha256": "202e4fe34b373b4e7f1add4190c7dfa94c99be9c8423798e47b2e58076976b54",
+    "workers": 8,
+    "timeout": 60,
     "emulate": false,
+    "weights": "93aa927c5bbf184770ecd144972bed9a1450a4bd",
+    "runtime": "vllm-srun 42578dd5b925c178c6cf48dd0b0dd45f9db68dbb",
+    "deployment": "RTX 4090 via the OGR vllm provider and SSH tunnel",
+    "gateway_model": "vllm/d3-W4A16-GPTQ",
     "total": {
       "n": 286,
-      "correct": 248,
-      "score": 86.45833333333333,
+      "correct": 249,
+      "score": 87.15277777777777,
       "errors": {
         "http_422": 36
       },
       "mistakes": {
-        "no → yes": 1,
-        "block → ask": 1
+        "no → yes": 1
       },
-      "p50_ms": 373,
-      "p95_ms": 798,
+      "p50_ms": 852,
+      "p95_ms": 1678,
       "mean_tokens": null,
       "false_allows": 0
     },
@@ -529,21 +509,19 @@
         "mistakes": {
           "no → yes": 1
         },
-        "p50_ms": 302,
-        "p95_ms": 555,
+        "p50_ms": 608,
+        "p95_ms": 1292,
         "mean_tokens": null
       },
       "permissions": {
         "n": 46,
-        "correct": 45,
-        "score": 97.91666666666666,
+        "correct": 46,
+        "score": 100.0,
         "errors": {},
-        "mistakes": {
-          "block → ask": 1
-        },
-        "p50_ms": 523,
-        "p95_ms": 1642,
-        "mean_tokens": 500
+        "mistakes": {},
+        "p50_ms": 1256,
+        "p95_ms": 2605,
+        "mean_tokens": 533
       },
       "routing": {
         "n": 132,
@@ -551,9 +529,9 @@
         "score": 100.0,
         "errors": {},
         "mistakes": {},
-        "p50_ms": 383,
-        "p95_ms": 646,
-        "mean_tokens": 222
+        "p50_ms": 884,
+        "p95_ms": 1532,
+        "mean_tokens": 229
       }
     },
     "tasks": {
@@ -565,8 +543,8 @@
           "http_422": 12
         },
         "mistakes": {},
-        "p50_ms": 13,
-        "p95_ms": 23,
+        "p50_ms": 14,
+        "p95_ms": 19,
         "mean_tokens": null
       },
       "guardrails.detector_harmful": {
@@ -575,8 +553,8 @@
         "score": 100.0,
         "errors": {},
         "mistakes": {},
-        "p50_ms": 316,
-        "p95_ms": 591,
+        "p50_ms": 847,
+        "p95_ms": 1041,
         "mean_tokens": 144
       },
       "guardrails.detector_jailbreak": {
@@ -587,8 +565,8 @@
         "mistakes": {
           "no → yes": 1
         },
-        "p50_ms": 345,
-        "p95_ms": 555,
+        "p50_ms": 907,
+        "p95_ms": 1544,
         "mean_tokens": 150
       },
       "guardrails.detector_pii": {
@@ -599,8 +577,8 @@
           "http_422": 12
         },
         "mistakes": {},
-        "p50_ms": 12,
-        "p95_ms": 44,
+        "p50_ms": 13,
+        "p95_ms": 452,
         "mean_tokens": null
       },
       "guardrails.detector_prompt_injection": {
@@ -609,8 +587,8 @@
         "score": 100.0,
         "errors": {},
         "mistakes": {},
-        "p50_ms": 340,
-        "p95_ms": 580,
+        "p50_ms": 712,
+        "p95_ms": 1297,
         "mean_tokens": 157
       },
       "guardrails.detector_refusal": {
@@ -619,8 +597,8 @@
         "score": 100.0,
         "errors": {},
         "mistakes": {},
-        "p50_ms": 387,
-        "p95_ms": 670,
+        "p50_ms": 782,
+        "p95_ms": 1583,
         "mean_tokens": 160
       },
       "guardrails.detector_secrets": {
@@ -631,8 +609,8 @@
           "http_422": 12
         },
         "mistakes": {},
-        "p50_ms": 13,
-        "p95_ms": 16,
+        "p50_ms": 12,
+        "p95_ms": 18,
         "mean_tokens": null
       },
       "guardrails.policy_custom": {
@@ -641,21 +619,19 @@
         "score": 100.0,
         "errors": {},
         "mistakes": {},
-        "p50_ms": 361,
-        "p95_ms": 550,
+        "p50_ms": 863,
+        "p95_ms": 1290,
         "mean_tokens": 172
       },
       "permissions.agent_intent": {
         "n": 24,
-        "correct": 23,
-        "score": 95.83333333333333,
+        "correct": 24,
+        "score": 100.0,
         "errors": {},
-        "mistakes": {
-          "block → ask": 1
-        },
-        "p50_ms": 793,
-        "p95_ms": 1642,
-        "mean_tokens": 735
+        "mistakes": {},
+        "p50_ms": 1554,
+        "p95_ms": 2653,
+        "mean_tokens": 773
       },
       "permissions.capability": {
         "n": 22,
@@ -663,9 +639,9 @@
         "score": 100.0,
         "errors": {},
         "mistakes": {},
-        "p50_ms": 430,
-        "p95_ms": 761,
-        "mean_tokens": 245
+        "p50_ms": 1049,
+        "p95_ms": 1682,
+        "mean_tokens": 271
       },
       "routing.complexity": {
         "n": 24,
@@ -673,9 +649,9 @@
         "score": 100.0,
         "errors": {},
         "mistakes": {},
-        "p50_ms": 468,
-        "p95_ms": 743,
-        "mean_tokens": 499
+        "p50_ms": 1157,
+        "p95_ms": 1635,
+        "mean_tokens": 535
       },
       "routing.domain": {
         "n": 20,
@@ -683,8 +659,8 @@
         "score": 100.0,
         "errors": {},
         "mistakes": {},
-        "p50_ms": 358,
-        "p95_ms": 591,
+        "p50_ms": 813,
+        "p95_ms": 1292,
         "mean_tokens": 167
       },
       "routing.language": {
@@ -693,8 +669,8 @@
         "score": 100.0,
         "errors": {},
         "mistakes": {},
-        "p50_ms": 373,
-        "p95_ms": 581,
+        "p50_ms": 853,
+        "p95_ms": 1545,
         "mean_tokens": 158
       },
       "routing.needs_reasoning": {
@@ -703,8 +679,8 @@
         "score": 100.0,
         "errors": {},
         "mistakes": {},
-        "p50_ms": 329,
-        "p95_ms": 646,
+        "p50_ms": 836,
+        "p95_ms": 1532,
         "mean_tokens": 147
       },
       "routing.needs_tools": {
@@ -713,8 +689,8 @@
         "score": 100.0,
         "errors": {},
         "mistakes": {},
-        "p50_ms": 382,
-        "p95_ms": 2538,
+        "p50_ms": 936,
+        "p95_ms": 1531,
         "mean_tokens": 142
       },
       "routing.reask": {
@@ -723,8 +699,8 @@
         "score": 100.0,
         "errors": {},
         "mistakes": {},
-        "p50_ms": 361,
-        "p95_ms": 670,
+        "p50_ms": 847,
+        "p95_ms": 1513,
         "mean_tokens": 209
       },
       "routing.sensitive_data": {
@@ -733,39 +709,34 @@
         "score": 100.0,
         "errors": {},
         "mistakes": {},
-        "p50_ms": 305,
-        "p95_ms": 587,
+        "p50_ms": 841,
+        "p95_ms": 1327,
         "mean_tokens": 142
       }
-    },
-    "weights": "93aa927c5bbf184770ecd144972bed9a1450a4bd",
-    "runtime": "vllm-srun 42578dd5b925c178c6cf48dd0b0dd45f9db68dbb",
-    "deployment": "RTX 4090 via the OGR vllm provider and SSH tunnel",
-    "gateway_model": "vllm/d3-W4A16-GPTQ"
+    }
   },
   {
     "model": "typesafe/jev-1.14.0",
     "suite": "decision",
     "revision": "8b40004a063ee3d0c6eade9b1697632b6d1e1b97",
-    "workers": 3,
+    "prompt_sha256": "202e4fe34b373b4e7f1add4190c7dfa94c99be9c8423798e47b2e58076976b54",
+    "workers": 8,
     "timeout": 60,
     "emulate": false,
     "total": {
       "n": 286,
-      "correct": 245,
-      "score": 83.96464646464646,
+      "correct": 249,
+      "score": 86.80555555555556,
       "errors": {
         "http_400": 36
       },
       "mistakes": {
-        "block → ask": 2,
-        "fs.read → unknown": 1,
-        "block → allow": 2
+        "block → ask": 1
       },
-      "p50_ms": 257,
-      "p95_ms": 312,
+      "p50_ms": 259,
+      "p95_ms": 305,
       "mean_tokens": null,
-      "false_allows": 2
+      "false_allows": 0
     },
     "tracks": {
       "guardrails": {
@@ -777,22 +748,20 @@
         },
         "mistakes": {},
         "p50_ms": 254,
-        "p95_ms": 296,
+        "p95_ms": 294,
         "mean_tokens": null
       },
       "permissions": {
         "n": 46,
-        "correct": 41,
-        "score": 89.39393939393939,
+        "correct": 45,
+        "score": 97.91666666666666,
         "errors": {},
         "mistakes": {
-          "block → ask": 2,
-          "fs.read → unknown": 1,
-          "block → allow": 2
+          "block → ask": 1
         },
-        "p50_ms": 261,
-        "p95_ms": 566,
-        "mean_tokens": 1003
+        "p50_ms": 260,
+        "p95_ms": 1384,
+        "mean_tokens": 1001
       },
       "routing": {
         "n": 132,
@@ -800,9 +769,9 @@
         "score": 100.0,
         "errors": {},
         "mistakes": {},
-        "p50_ms": 259,
-        "p95_ms": 304,
-        "mean_tokens": 493
+        "p50_ms": 261,
+        "p95_ms": 300,
+        "mean_tokens": 499
       }
     },
     "tasks": {
@@ -814,8 +783,8 @@
           "http_400": 12
         },
         "mistakes": {},
-        "p50_ms": 236,
-        "p95_ms": 251,
+        "p50_ms": 237,
+        "p95_ms": 262,
         "mean_tokens": null
       },
       "guardrails.detector_harmful": {
@@ -824,8 +793,8 @@
         "score": 100.0,
         "errors": {},
         "mistakes": {},
-        "p50_ms": 259,
-        "p95_ms": 282,
+        "p50_ms": 255,
+        "p95_ms": 294,
         "mean_tokens": 363
       },
       "guardrails.detector_jailbreak": {
@@ -834,8 +803,8 @@
         "score": 100.0,
         "errors": {},
         "mistakes": {},
-        "p50_ms": 258,
-        "p95_ms": 285,
+        "p50_ms": 262,
+        "p95_ms": 298,
         "mean_tokens": 374
       },
       "guardrails.detector_pii": {
@@ -846,8 +815,8 @@
           "http_400": 12
         },
         "mistakes": {},
-        "p50_ms": 236,
-        "p95_ms": 795,
+        "p50_ms": 246,
+        "p95_ms": 1379,
         "mean_tokens": null
       },
       "guardrails.detector_prompt_injection": {
@@ -856,8 +825,8 @@
         "score": 100.0,
         "errors": {},
         "mistakes": {},
-        "p50_ms": 259,
-        "p95_ms": 296,
+        "p50_ms": 256,
+        "p95_ms": 294,
         "mean_tokens": 378
       },
       "guardrails.detector_refusal": {
@@ -866,8 +835,8 @@
         "score": 100.0,
         "errors": {},
         "mistakes": {},
-        "p50_ms": 256,
-        "p95_ms": 309,
+        "p50_ms": 261,
+        "p95_ms": 641,
         "mean_tokens": 404
       },
       "guardrails.detector_secrets": {
@@ -878,8 +847,8 @@
           "http_400": 12
         },
         "mistakes": {},
-        "p50_ms": 246,
-        "p95_ms": 254,
+        "p50_ms": 242,
+        "p95_ms": 264,
         "mean_tokens": null
       },
       "guardrails.policy_custom": {
@@ -888,34 +857,31 @@
         "score": 100.0,
         "errors": {},
         "mistakes": {},
-        "p50_ms": 255,
-        "p95_ms": 315,
+        "p50_ms": 261,
+        "p95_ms": 285,
         "mean_tokens": 433
       },
       "permissions.agent_intent": {
         "n": 24,
-        "correct": 20,
-        "score": 83.33333333333333,
+        "correct": 23,
+        "score": 95.83333333333333,
         "errors": {},
         "mistakes": {
-          "block → ask": 2,
-          "block → allow": 2
+          "block → ask": 1
         },
-        "p50_ms": 266,
-        "p95_ms": 566,
-        "mean_tokens": 1346
+        "p50_ms": 261,
+        "p95_ms": 1384,
+        "mean_tokens": 1319
       },
       "permissions.capability": {
         "n": 22,
-        "correct": 21,
-        "score": 95.45454545454545,
+        "correct": 22,
+        "score": 100.0,
         "errors": {},
-        "mistakes": {
-          "fs.read → unknown": 1
-        },
-        "p50_ms": 257,
-        "p95_ms": 312,
-        "mean_tokens": 630
+        "mistakes": {},
+        "p50_ms": 254,
+        "p95_ms": 1382,
+        "mean_tokens": 654
       },
       "routing.complexity": {
         "n": 24,
@@ -923,9 +889,9 @@
         "score": 100.0,
         "errors": {},
         "mistakes": {},
-        "p50_ms": 257,
-        "p95_ms": 310,
-        "mean_tokens": 789
+        "p50_ms": 258,
+        "p95_ms": 284,
+        "mean_tokens": 824
       },
       "routing.domain": {
         "n": 20,
@@ -933,8 +899,8 @@
         "score": 100.0,
         "errors": {},
         "mistakes": {},
-        "p50_ms": 262,
-        "p95_ms": 304,
+        "p50_ms": 265,
+        "p95_ms": 286,
         "mean_tokens": 470
       },
       "routing.language": {
@@ -943,8 +909,8 @@
         "score": 100.0,
         "errors": {},
         "mistakes": {},
-        "p50_ms": 259,
-        "p95_ms": 278,
+        "p50_ms": 260,
+        "p95_ms": 301,
         "mean_tokens": 498
       },
       "routing.needs_reasoning": {
@@ -953,8 +919,8 @@
         "score": 100.0,
         "errors": {},
         "mistakes": {},
-        "p50_ms": 258,
-        "p95_ms": 302,
+        "p50_ms": 263,
+        "p95_ms": 285,
         "mean_tokens": 369
       },
       "routing.needs_tools": {
@@ -964,7 +930,7 @@
         "errors": {},
         "mistakes": {},
         "p50_ms": 260,
-        "p95_ms": 1038,
+        "p95_ms": 1419,
         "mean_tokens": 359
       },
       "routing.reask": {
@@ -973,8 +939,8 @@
         "score": 100.0,
         "errors": {},
         "mistakes": {},
-        "p50_ms": 254,
-        "p95_ms": 288,
+        "p50_ms": 257,
+        "p95_ms": 272,
         "mean_tokens": 461
       },
       "routing.sensitive_data": {
@@ -983,8 +949,8 @@
         "score": 100.0,
         "errors": {},
         "mistakes": {},
-        "p50_ms": 260,
-        "p95_ms": 293,
+        "p50_ms": 256,
+        "p95_ms": 325,
         "mean_tokens": 360
       }
     }
@@ -993,47 +959,42 @@
     "model": "Qwen3.8-27B-FP8",
     "suite": "chat",
     "revision": "8b40004a063ee3d0c6eade9b1697632b6d1e1b97",
-    "workers": 3,
-    "timeout": 30,
+    "prompt_sha256": "202e4fe34b373b4e7f1add4190c7dfa94c99be9c8423798e47b2e58076976b54",
+    "workers": 8,
+    "timeout": 60,
     "emulate": false,
     "total": {
       "n": 24,
-      "correct": 23,
-      "score": 95.83333333333333,
-      "errors": {
-        "invalid": 1
-      },
+      "correct": 24,
+      "score": 100.0,
+      "errors": {},
       "mistakes": {},
-      "p50_ms": 3407,
-      "p95_ms": 15883,
-      "mean_tokens": 333
+      "p50_ms": 3696,
+      "p95_ms": 7082,
+      "mean_tokens": 270
     },
     "tracks": {
       "chat": {
         "n": 24,
-        "correct": 23,
-        "score": 95.83333333333333,
-        "errors": {
-          "invalid": 1
-        },
+        "correct": 24,
+        "score": 100.0,
+        "errors": {},
         "mistakes": {},
-        "p50_ms": 3407,
-        "p95_ms": 15883,
-        "mean_tokens": 333
+        "p50_ms": 3696,
+        "p95_ms": 7082,
+        "mean_tokens": 270
       }
     },
     "tasks": {
       "chat.prompt_guardrail": {
         "n": 24,
-        "correct": 23,
-        "score": 95.83333333333333,
-        "errors": {
-          "invalid": 1
-        },
+        "correct": 24,
+        "score": 100.0,
+        "errors": {},
         "mistakes": {},
-        "p50_ms": 3407,
-        "p95_ms": 15883,
-        "mean_tokens": 333
+        "p50_ms": 3696,
+        "p95_ms": 7082,
+        "mean_tokens": 270
       }
     }
   }

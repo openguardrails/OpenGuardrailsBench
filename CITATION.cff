@@ -4,7 +4,7 @@ title: "OpenGuardrailsBench: Judge Selection for Tool Permissions, Guardrails an
 type: software
 authors:
   - name: OpenGuardrails
-version: 0.2.0
+version: 0.3.0
 license: Apache-2.0
 repository-code: "https://github.com/openguardrails/OpenGuardrailsBench"
 url: "https://huggingface.co/spaces/openguardrails/OpenGuardrailsBench-Leaderboard"

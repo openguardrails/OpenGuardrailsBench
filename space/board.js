@@ -248,6 +248,7 @@ el("upload").querySelector("input").onchange = async (e) => {
         !ref ||
         (r.suite === "decision" && !Number.isInteger(r.total.false_allows)) ||
         r.revision !== ref.revision ||
+        r.prompt_sha256 !== ref.prompt_sha256 ||
         typeof r.model !== "string"
       )
         throw Error();
@@ -288,7 +289,8 @@ el("upload").querySelector("input").onchange = async (e) => {
       direction = -1;
       draw();
     } catch {
-      el("notice").textContent = "Use a complete report.json from pilot 0.2.";
+      el("notice").textContent =
+        "Use a complete 0.3 report.json with the same dataset and questions.";
     }
   }
   e.target.value = "";

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "openguardrails-bench"
-version = "0.2.0"
+version = "0.3.0"
 description = "OpenGuardrailsBench: judge selection for tool permissions, guardrails and semantic routing"
 requires-python = ">=3.10"
 license = {text = "Apache-2.0"}

@@ -11,7 +11,7 @@ python -m http.server 8000 --directory space
 
 ## Report a result
 
-Run the entire decision or chat suite against one model without fallbacks. Include the aggregate report, exact provider and model revision if known, gateway version, whether decision emulation was enabled, serving hardware if known, date, timeout and concurrency. Indicate any caching, failures or retries. For review, supply a link to the sanitized run files so maintainers can recompute the score. Share only public model names and case-level decisions. Keep credentials, raw conversations and endpoint addresses private.
+Use the same frozen instructions for every model. Do not override them based on model identity. Report the prompt_sha256 and dataset revision with each result. Run the entire decision or chat suite against one model without fallbacks. Include the aggregate report, exact provider and model revision if known, gateway version, whether decision emulation was enabled, serving hardware if known, date, timeout and concurrency. Indicate any caching, failures or retries. For review, supply a link to the sanitized run files so maintainers can recompute the score. Share only public model names and case-level decisions. Keep credentials, raw conversations and endpoint addresses private.
 
 The Space uses the array of aggregate reports in space/leaderboard.json. Maintainers should rescore each run with the pinned suite, compare the report, inspect errors and confirm the suite and model before adding a result. The browser's local report feature performs no verification of submission authenticity.
 

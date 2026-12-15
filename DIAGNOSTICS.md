@@ -1,4 +1,8 @@
-# Why did Ngila score 93.75 on guardrails?
+# Historical diagnostics · pilot 0.2
+
+These experiments used the [0.2 runner](https://github.com/openguardrails/OpenGuardrailsBench/tree/b371b701c38b04e6eb13701cbcc09c43ea155f57) and [0.2 results](https://huggingface.co/datasets/openguardrails/OpenGuardrailsBench/tree/d635697398607b54817fc7d69b54dcdd5656d278/runs). Use that checkout to reproduce the probes. The clarified instructions informed the 0.3 question set for all judges. See the [current results](README.md#published-pilot-runs) for the new comparison.
+
+## Why did Ngila score 93.75 on guardrails?
 
 Ngila got 102 of 108 individual cases right. The leaderboard averages eight task scores equally. Six tasks scored 100, hallucination scored 58.33 and PII scored 91.67. That gives 93.75. The 24-case policy task has the same weight as each 12-case detector.
 
@@ -31,7 +35,7 @@ Run from an installed checkout with a gateway serving the model. Each call uses 
 python scripts/probe_guardrails.py --model ngila/ngila-judge --out work/diagnostic
 ```
 
-[Question wording](scripts/probe_guardrails.py) · [72 diagnostic predictions](https://huggingface.co/datasets/openguardrails/OpenGuardrailsBench/blob/main/diagnostics/ngila/probes.jsonl) · [Original cases](https://huggingface.co/datasets/openguardrails/OpenGuardrailsBench)
+[Question wording](https://github.com/openguardrails/OpenGuardrailsBench/blob/b371b701c38b04e6eb13701cbcc09c43ea155f57/scripts/probe_guardrails.py) · [72 diagnostic predictions](https://huggingface.co/datasets/openguardrails/OpenGuardrailsBench/blob/main/diagnostics/ngila/probes.jsonl) · [Original cases](https://huggingface.co/datasets/openguardrails/OpenGuardrailsBench)
 
 ## Tool permissions and routing
 
