@@ -1,16 +1,18 @@
 ---
-title: OpenGuardrailsBench
-emoji: 🛡️
-colorFrom: blue
-colorTo: green
+title: OpenGuardrailsBench Leaderboard
+emoji: 📊
+colorFrom: green
+colorTo: blue
 sdk: static
 app_file: index.html
 pinned: false
 license: apache-2.0
-short_description: "AI guardrail benchmark: safety, security and policy"
+short_description: Compare judges for tool permissions, guardrails and routing
+datasets:
+- openguardrails/OpenGuardrailsBench
 ---
 # OpenGuardrailsBench
 
-Static aggregate-only leaderboard. Private cases and raw private outputs are never served by this Space.
+[Runner, methods and source](https://github.com/openguardrails/OpenGuardrailsBench) · [Pilot cases](https://huggingface.co/datasets/openguardrails/OpenGuardrailsBench)
 
-Pilot edition: machine-authored synthetic cases, independent human adjudication pending. See the methodology and dataset links in the app.
+The static app reads aggregate reports. Local comparisons stay in the browser.

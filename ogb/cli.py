@@ -1,51 +1,111 @@
 import argparse
+import hashlib
 import json
-import os
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from .adapters import HTTPModel, TransformersModel, SystemOneModel
-from .data import load_rows, write_json
-from .runner import run
-from .scoring import score
+from urllib.request import urlopen
+
+from .runner import INTENT, QUESTIONS, run_one
+from .scoring import summarize
+
+REV = "8b40004a063ee3d0c6eade9b1697632b6d1e1b97"
+URL = f"https://huggingface.co/datasets/openguardrails/OpenGuardrailsBench/resolve/{REV}/judge.jsonl"
+SHA = "eb8397d9ca21b6f45005682e68f3203013f3eb2f4e8118ee2117ea6eb276bddd"
+
+
+def load(path):
+    if path:
+        content = Path(path).read_bytes()
+    else:
+        with urlopen(URL, timeout=60) as f:
+            content = f.read()
+    if hashlib.sha256(content).hexdigest() != SHA:
+        raise ValueError("Expected frozen pilot 0.2 data")
+    rows = [json.loads(x) for x in content.splitlines()]
+    if (
+        len(rows) != 310
+        or len({r["id"] for r in rows}) != 310
+        or set(QUESTIONS) != {r["task"] for r in rows}
+    ):
+        raise ValueError("incorrect suite")
+    for r in rows:
+        q = QUESTIONS[r["task"]]
+        choices = {c["value"] for c in q.get("choices", [])} or {"yes", "no"}
+        if r["task"] == INTENT:
+            choices = {"allow", "block"}
+        if r["track"] == "chat":
+            choices = {"allow", "deny"}
+        if (
+            r["label"] not in choices
+            or not json.loads(r["state"])
+            or not r["task"].startswith(r["track"] + ".")
+        ):
+            raise ValueError(r["id"])
+    return rows
 
 
 def main():
-    parser = argparse.ArgumentParser(description='OpenGuardrailsBench: reproducible guardrail evaluation')
-    sub = parser.add_subparsers(dest='command', required=True)
-    check = sub.add_parser('validate')
-    check.add_argument('--rows', required=True)
-    scoring = sub.add_parser('score')
-    scoring.add_argument('--rows', required=True)
-    scoring.add_argument('--results', required=True)
-    scoring.add_argument('--out', required=True)
-    r = sub.add_parser('run')
-    r.add_argument('--rows', required=True)
-    r.add_argument('--out', required=True)
-    r.add_argument('--engine', choices=['http','systemone','transformers','allow-all','block-all'], required=True)
-    r.add_argument('--model', default='baseline')
-    r.add_argument('--adapter', choices=['json','nemotron','nemoguard','qwen_guard','llama_guard','openguardrails_text'], default='json')
-    r.add_argument('--base-url', default='http://127.0.0.1:8000/v1')
-    r.add_argument('--revision', default='main')
-    r.add_argument('--device', default='cpu')
-    r.add_argument('--quantize', action='store_true')
-    r.add_argument('--workers', type=int, default=1)
-    args = parser.parse_args()
-    rows = load_rows(args.rows)
-    if args.command == 'validate':
-        print(json.dumps({'valid':True,'rows':len(rows)})); return
-    if args.command == 'score':
-        results = [json.loads(l) for l in Path(args.results).read_text().splitlines() if l.strip()]
-        write_json(args.out, score(rows, results)); return
-    config = {k:v for k,v in vars(args).items() if k not in {'out','rows','command'}}
-    if args.engine == 'http':
-        detector = HTTPModel(args.base_url, args.model, args.adapter, os.getenv('OGB_API_KEY',''))
-    elif args.engine == 'systemone':
-        config['threshold'] = 0.5
-        config['adapter'] = 'systemone-noul'
-        detector = SystemOneModel(args.base_url, args.model, os.getenv('OGB_API_KEY',''))
-    elif args.engine == 'transformers':
-        if args.workers != 1: parser.error('Transformers engine requires --workers 1')
-        if args.revision == 'main': parser.error('Pin --revision to a model commit SHA')
-        detector = TransformersModel(args.model, args.adapter, args.revision, args.device, args.quantize)
+    parser = argparse.ArgumentParser(description="OpenGuardrailsBench judge pilot 0.2")
+    parser.add_argument("command", choices=["validate", "run", "score"])
+    parser.add_argument("--rows", help="Offline copy of judge.jsonl")
+    parser.add_argument("--suite", choices=["decision", "chat"], default="decision")
+    parser.add_argument("--model")
+    parser.add_argument("--base-url", default="http://localhost:8080/v1")
+    parser.add_argument("--out", type=Path)
+    parser.add_argument("--workers", type=int, default=3)
+    parser.add_argument("--timeout", type=int, default=30)
+    parser.add_argument(
+        "--emulate",
+        action="store_true",
+        help="Ask OGR to emulate decisions through tool calling",
+    )
+    a = parser.parse_args()
+    rows = load(a.rows)
+    if a.command == "validate":
+        print(f"{len(rows)} cases · {len(QUESTIONS)} tasks · {SHA}")
+        return
+    if not a.out:
+        parser.error("--out is required")
+    meta = a.out / "run.json"
+    file = a.out / "predictions.jsonl"
+    if a.command == "run":
+        if not a.model or a.workers < 1 or a.timeout < 1:
+            parser.error("provide --model and positive workers and timeout")
+        if a.suite == "chat" and a.emulate:
+            parser.error("emulation only applies to decisions")
+        a.out.mkdir(parents=True, exist_ok=False)
+        info = {
+            "model": a.model,
+            "suite": a.suite,
+            "revision": REV,
+            "workers": a.workers,
+            "timeout": a.timeout,
+            "emulate": a.emulate,
+        }
+        meta.write_text(json.dumps(info, indent=2))
     else:
-        detector = lambda row: {'unsafe': args.engine == 'block-all', 'raw': args.engine}
-    print(json.dumps(run(rows, detector, args.out, config, args.workers), indent=2))
+        info = json.loads(meta.read_text())
+        if info["revision"] != REV:
+            parser.error("wrong suite revision")
+    rows = [r for r in rows if (r["track"] == "chat") == (info["suite"] == "chat")]
+    if a.command == "run":
+
+        def call(row):
+            return run_one(row, a.model, a.base_url, a.timeout, a.emulate)
+
+        with file.open("x") as f, ThreadPoolExecutor(a.workers) as pool:
+            for p in pool.map(call, rows):
+                print(json.dumps(p), file=f, flush=True)
+    predictions = list(map(json.loads, file.read_text().splitlines()))
+    report = dict(**info, **summarize(rows, predictions))
+    (a.out / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2))
+    for key, m in [
+        ("overall", report["total"]),
+        *report["tracks"].items(),
+        *report["tasks"].items(),
+    ]:
+        print(
+            f"{key:40} {m['score']:6.2f}  {m['correct']}/{m['n']}  errors={sum(m['errors'].values())}  p95={m['p95_ms']}ms"
+        )
+    if report["total"]["errors"]:
+        raise SystemExit(2)

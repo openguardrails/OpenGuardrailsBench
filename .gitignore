@@ -41,3 +41,9 @@ work/
 !/.env.example
 results/raw/
 *.log
+
+# Local benchmark runs and downloaded cases
+predictions.jsonl
+judge.jsonl
+report.json
+run.json

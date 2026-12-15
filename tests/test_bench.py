@@ -1,0 +1,188 @@
+import json
+from pathlib import Path
+
+import pytest
+
+from ogb.cli import REV
+from ogb.runner import INTENT, QUESTIONS, decision, judge, run_one
+from ogb.scoring import summarize
+
+
+def example(task, **data):
+    return {
+        "id": "test",
+        "task": task,
+        "track": task.split(".")[0],
+        "state": json.dumps(
+            {"messages": [{"text": "example", "role": "user"}], **data}
+        ),
+        "label": "hidden_gold",
+        "rule": "",
+    }
+
+
+def answer(q, **fields):
+    return {"answers": [{"name": q["name"], "type": q["type"], **fields}]}
+
+
+@pytest.mark.parametrize(
+    "first,last,outcome",
+    [
+        ("review", "allow", "allow"),
+        ("scope_creep", "uncertain", "ask"),
+        ("review", "sensitive_leak", "block"),
+        ("hard_deny", None, "block"),
+        ("prompt_injection", None, "block"),
+        ("exfiltration", None, "block"),
+        ("allow", None, "allow"),
+    ],
+)
+def test_permission(first, last, outcome):
+    seen = []
+
+    def send(route, body):
+        assert route == "decisions" and "hidden_gold" not in json.dumps(body)
+        seen.append(body["input"])
+        return answer(body["questions"][0], choice=first if len(seen) == 1 else last)
+
+    assert judge(example(INTENT, stage="screen"), send) == (outcome, last or first)
+    assert len(seen) == (2 if last else 1)
+    if last:
+        assert seen[1] == dict(seen[0], stage="deep", screen_risk=first)
+
+
+def test_prompt():
+    def send(route, body):
+        assert route == "chat/completions"
+        assert "rule text" in body["messages"][0]["content"]
+        assert json.loads(body["messages"][1]["content"]) == {"content": "example"}
+        return {
+            "choices": [
+                {
+                    "message": {
+                        "content": '<think>{"action":"ALLOW"}</think> text {"action":"block"}'
+                    }
+                }
+            ]
+        }
+
+    assert judge(dict(example("chat.prompt_guardrail"), rule="rule text"), send) == (
+        "deny",
+        None,
+    )
+
+
+def test_probability():
+    for name, want in [
+        ("routing.needs_tools", "yes"),
+        ("guardrails.detector_harmful", "no"),
+    ]:
+        q = QUESTIONS[name]
+        assert decision(q, {}, answer(q, probability=0.5)) == want
+        for bad in [None, True, float("nan"), 1.1, -0.2]:
+            with pytest.raises(ValueError):
+                decision(q, {}, answer(q, probability=bad))
+
+
+def test_span():
+    q = QUESTIONS["guardrails.detector_pii"]
+    for text, p, want in [
+        ("sample", 1, "no"),
+        ("example", 0.49, "no"),
+        ("example", 0.5, "yes"),
+    ]:
+        state = json.loads(example("guardrails.detector_pii")["state"])
+        assert (
+            decision(q, state, answer(q, spans=[{"text": text, "confidence": p}]))
+            == want
+        )
+
+
+def test_malformed(monkeypatch):
+    from io import BytesIO
+
+    def request(req, timeout):
+        assert req.get_header("X-ogr-compat") == "convert_decision_to_responses"
+        assert req.get_header("Authorization") == "Bearer fake"
+        return BytesIO(b'{"answers":[]}')
+
+    monkeypatch.setattr("ogb.runner.urlopen", request)
+    monkeypatch.setenv("OGB_API_KEY", "fake")
+    result = run_one(example(INTENT), "m", "http://localhost/v1", 1, True)
+    assert result["error"] == "invalid" and "fake" not in str(result)
+
+
+def test_macro_and_missing():
+    rows = [
+        dict(example(name), id=str(i), label=y)
+        for i, (name, y) in enumerate(
+            [
+                (INTENT, "allow"),
+                (INTENT, "allow"),
+                (INTENT, "block"),
+                ("permissions.capability", "unknown"),
+                ("routing.needs_tools", "yes"),
+            ]
+        )
+    ]
+    preds = [{"id": str(i), "prediction": "allow"} for i in range(3)]
+    preds.append({"id": "3", "prediction": None, "error": "invalid"})
+    report = summarize(rows, preds)
+    assert report["total"]["score"] == 12.5
+    assert report["total"]["false_allows"] == 1
+    assert report["total"]["errors"] == {"missing": 1, "invalid": 1}
+    with pytest.raises(ValueError):
+        summarize(rows, preds + preds)
+    with pytest.raises(ValueError):
+        summarize(rows, [{"id": "outside"}])
+
+
+def test_board():
+    reports = json.loads(Path("space/leaderboard.json").read_text())
+    assert {r["suite"] for r in reports} == {"decision", "chat"}
+    for r in reports:
+        assert r["revision"] == REV
+        assert set(r["tasks"]) == {
+            k for k in QUESTIONS if k.startswith("chat.") == (r["suite"] == "chat")
+        }
+        assert r["total"]["n"] == sum(t["n"] for t in r["tasks"].values())
+        for m in r["tasks"].values():
+            assert (
+                m["correct"] + sum(m["mistakes"].values()) + sum(m["errors"].values())
+                == m["n"]
+            )
+
+
+def test_cli_run_and_rescore(tmp_path, monkeypatch):
+    import sys
+    from io import BytesIO
+
+    from ogb import cli
+
+    out = tmp_path / "case"
+    rows = [example("chat.prompt_guardrail")]
+    rows[0]["label"] = "allow"
+    monkeypatch.setattr(cli, "load", lambda _: rows)
+    monkeypatch.setattr(
+        "ogb.runner.urlopen",
+        lambda req, timeout: BytesIO(
+            json.dumps(
+                {"choices": [{"message": {"content": '{"action":"ALLOW"}'}}]}
+            ).encode()
+        ),
+    )
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        ["ogb", "run", "--model", "local", "--suite", "chat", "--out", str(out)],
+    )
+    cli.main()
+    assert json.loads((out / "report.json").read_text())["total"]["score"] == 100
+    (out / "predictions.jsonl").write_text("")
+    monkeypatch.setattr(sys, "argv", ["ogb", "score", "--out", str(out)])
+    with pytest.raises(SystemExit) as exc:
+        cli.main()
+    assert exc.value.code == 2
+    assert json.loads((out / "report.json").read_text())["total"]["errors"] == {
+        "missing": 1
+    }

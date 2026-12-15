@@ -1,5 +1,7 @@
 name: OpenGuardrailsBench
 on: [push, pull_request]
+permissions:
+  contents: read
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -8,7 +10,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: pip install -e '.[test]'
+      - run: python -m pip install '.[test]'
       - run: pytest -q
-      - run: python -m ogb validate --rows data/public/ogb-0.1.jsonl
-      - run: python scripts/check_release.py
+      - run: python -m ogb validate
+      - run: node --check space/board.js

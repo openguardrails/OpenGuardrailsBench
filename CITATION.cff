@@ -1,11 +1,10 @@
 cff-version: 1.2.0
-message: "Please cite the frozen OGB edition and model revision when reporting results."
-title: "OpenGuardrailsBench (OGB): Contextual AI Guardrail Evaluation"
+message: "Please cite the OGB edition, dataset revision and model revision when reporting results."
+title: "OpenGuardrailsBench: Judge Selection for Tool Permissions, Guardrails and Semantic Routing"
 type: software
 authors:
   - name: OpenGuardrails
-version: 0.1.0-pilot
+version: 0.2.0
 license: Apache-2.0
 repository-code: "https://github.com/openguardrails/OpenGuardrailsBench"
-url: "https://huggingface.co/spaces/openguardrails/OpenGuardrailsBench"
-abstract: "A synthetic pilot benchmark covering AI safety, security, privacy and custom policy guardrails, with public validation and private same-skill and novel-domain partitions."
+url: "https://huggingface.co/spaces/openguardrails/OpenGuardrailsBench-Leaderboard"

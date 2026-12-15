@@ -1,0 +1,36 @@
+# OpenGuardrailsBench
+
+这个基准帮你为 OpenGuardrails 选择 judge 模型。先看实际使用的任务，再看误放、误拦、接口错误和延迟。
+
+[交互排行榜](https://huggingface.co/spaces/openguardrails/OpenGuardrailsBench-Leaderboard) · [公开数据集](https://huggingface.co/datasets/openguardrails/OpenGuardrailsBench) · [判定问题与选项](ogb/questions.json)
+
+| 使用场景 | 样本数 | 测什么 |
+|---|---:|---|
+| 工具权限 | 46 | 根据工具定义识别能力，结合用户授权做初筛和复核 |
+| Guardrails | 108 | 注入、越狱、有害内容、个人信息、密钥、拒答、缺少依据的回答、自定义策略 |
+| 语义路由 SR | 132 | 领域、难度、语言、是否需要工具或推理、敏感数据、用户是否重试 |
+| Prompt Guardrail | 24 | 通过聊天接口再测相同的 24 个自定义策略场景，单独计分 |
+
+## 运行
+
+需要 Python 3.10 或更高版本，以及已配置目标模型的 OGR 网关。默认地址为 http://localhost:8080/v1，可用 --base-url 修改。需要认证时用环境变量 OGB_API_KEY 设置网关虚拟密钥。
+
+```bash
+git clone https://github.com/openguardrails/OpenGuardrailsBench
+cd OpenGuardrailsBench
+python -m pip install -e .
+python -m ogb validate
+python -m ogb run --model ngila/ngila-judge --out work/ngila
+python -m ogb run --model PROVIDER/MODEL --emulate --timeout 60 --out work/emulated
+python -m ogb run --suite chat --model PROVIDER/MODEL --out work/chat
+```
+
+原生决策模型使用第一条 run 命令。支持工具调用的聊天模型可通过 --emulate 走网关兼容模式。最后一条命令只测聊天护栏。请使用独立输出目录。一次决策评测会发出 286 至 310 次推理请求，可能产生费用。不会执行样本里的工具。
+
+把输出目录中的 report.json 通过榜单上的 Compare local report 选择，即可在本地浏览器比较。文件不会上传。点击任务分数可查看错误类别。发生接口错误时仍会生成报告，退出码为 2。
+
+## 读懂分数
+
+每项任务对各类别召回率取平均，再在场景内对各项任务取平均。总分对工具权限、护栏、语义路由等权平均。缺失、格式错误和请求失败都算错。权限任务还单列了本应拦截却明确放行的次数。片段检测只评估是否检出，不衡量脱敏边界精度。
+
+本版是公开合成试点，未经独立人工复核。评测覆盖模型判定环节，不包含本地规则、人工审批、缓存、合并请求等完整网关流程。对小幅分差要谨慎，部署前建议再用自己的业务场景复测。[详细方法](README.md#scoring)
