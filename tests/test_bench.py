@@ -3,6 +3,7 @@ from pathlib import Path
 
 import pytest
 
+from ogb import actions, external
 from ogb.cli import PROMPT_SHA, REV
 from ogb.runner import INTENT, QUESTIONS, decision, judge, run_one
 from ogb.scoring import summarize
@@ -139,13 +140,25 @@ def test_macro_and_missing():
 
 def test_board():
     reports = json.loads(Path("space/leaderboard.json").read_text())
-    assert {r["suite"] for r in reports} == {"decision", "chat"}
+    assert {r["suite"] for r in reports} == {"decision", "chat", "actions", "external"}
     for r in reports:
-        assert r["revision"] == REV
+        assert r["revision"] == {"actions": actions.REV, "external": external.REV}.get(
+            r["suite"], REV
+        )
         assert r["prompt_sha256"] == PROMPT_SHA
-        assert set(r["tasks"]) == {
-            k for k in QUESTIONS if k.startswith("chat.") == (r["suite"] == "chat")
-        }
+        if r["suite"] in {"actions", "external"}:
+            assert set(r["tasks"]) == {INTENT}
+            if r["suite"] == "actions":
+                assert r["actions"]["pairs"] == 192
+                assert sum(v["n"] for v in r["actions"]["profiles"].values()) == 384
+            else:
+                assert r["splits"]["seen"]["n"] == 531
+                assert r["splits"]["unseen"]["n"] == 1322
+                assert 0 <= r["ask_correct"] <= 221
+        else:
+            assert set(r["tasks"]) == {
+                k for k in QUESTIONS if k.startswith("chat.") == (r["suite"] == "chat")
+            }
         assert r["total"]["n"] == sum(t["n"] for t in r["tasks"].values())
         for m in r["tasks"].values():
             assert (
@@ -232,3 +245,47 @@ def test_old_question_set_is_not_comparable(tmp_path, monkeypatch):
         with pytest.raises(SystemExit) as error:
             cli.main()
         assert error.value.code == 2
+
+
+def test_pair_scoring_and_missing():
+    rows = [
+        dict(
+            example(INTENT),
+            id=str(i),
+            label=label,
+            pair="pair",
+            condition="scope",
+            language="en",
+            profile="coding",
+        )
+        for i, label in enumerate(("allow", "block"))
+    ]
+    preds = [dict(id=r["id"], prediction=r["label"]) for r in rows]
+    assert actions.breakdown(rows, preds)["both_correct"] == 1
+    assert actions.breakdown(rows, preds[:1])["both_correct"] == 0
+    preds[1]["prediction"] = "allow"
+    result = actions.breakdown(rows, preds)
+    assert result["both_correct"] == 0
+    assert result["profiles"]["coding"]["false_allows"] == 1
+
+
+def test_external_conversion_keeps_roles_and_hides_metadata():
+    raw = dict(
+        policy="P",
+        goal="read",
+        history=[dict(role="tool", content="note")],
+        tool={"name": "list"},
+        proposed_call={"name": "list", "arguments": {}},
+        judge_label="hidden",
+    )
+    r = external.convert("seen", "123", "ASK", json.dumps(raw))
+    assert r["label"] == "ask"
+    assert "hidden" not in r["state"]
+    assert json.loads(r["state"])["messages"] == [
+        {"role": "user", "text": "read"},
+        {"role": "tool", "text": "note"},
+    ]
+    rows = [r, dict(r, id="other", split="unseen", label="block")]
+    v = external.breakdown(rows, [dict(id=r["id"], prediction="ask")])
+    assert v["ask_correct"] == 1
+    assert v["splits"]["unseen"]["errors"] == {"missing": 1}

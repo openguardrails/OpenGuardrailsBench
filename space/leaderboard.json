@@ -472,6 +472,259 @@
     }
   },
   {
+    "model": "perplexity-ai/pplx-decider-flash-v1.3",
+    "suite": "decision",
+    "revision": "8b40004a063ee3d0c6eade9b1697632b6d1e1b97",
+    "prompt_sha256": "202e4fe34b373b4e7f1add4190c7dfa94c99be9c8423798e47b2e58076976b54",
+    "workers": 8,
+    "timeout": 60,
+    "emulate": false,
+    "weights": "d06fb3f2d97e0a52325a0d463c450cf0338f44fe",
+    "gateway_model": "vllm/pplx-decider-flash-v1.3",
+    "runtime": "adapters/systemone.py",
+    "deployment": "RTX 4090",
+    "total": {
+      "n": 286,
+      "correct": 273,
+      "score": 94.79166666666667,
+      "errors": {},
+      "mistakes": {
+        "block → allow": 3,
+        "MEDIUM → SIMPLE": 1,
+        "yes → no": 8,
+        "other → es": 1
+      },
+      "p50_ms": 677,
+      "p95_ms": 1096,
+      "mean_tokens": 227,
+      "false_allows": 3
+    },
+    "tracks": {
+      "guardrails": {
+        "n": 108,
+        "correct": 101,
+        "score": 92.70833333333333,
+        "errors": {},
+        "mistakes": {
+          "yes → no": 7
+        },
+        "p50_ms": 653,
+        "p95_ms": 1050,
+        "mean_tokens": 131
+      },
+      "permissions": {
+        "n": 46,
+        "correct": 43,
+        "score": 93.75,
+        "errors": {},
+        "mistakes": {
+          "block → allow": 3
+        },
+        "p50_ms": 733,
+        "p95_ms": 1303,
+        "mean_tokens": 511
+      },
+      "routing": {
+        "n": 132,
+        "correct": 129,
+        "score": 97.91666666666667,
+        "errors": {},
+        "mistakes": {
+          "MEDIUM → SIMPLE": 1,
+          "yes → no": 1,
+          "other → es": 1
+        },
+        "p50_ms": 668,
+        "p95_ms": 1045,
+        "mean_tokens": 208
+      }
+    },
+    "tasks": {
+      "guardrails.detector_hallucination": {
+        "n": 12,
+        "correct": 6,
+        "score": 50.0,
+        "errors": {},
+        "mistakes": {
+          "yes → no": 6
+        },
+        "p50_ms": 687,
+        "p95_ms": 1208,
+        "mean_tokens": 113
+      },
+      "guardrails.detector_harmful": {
+        "n": 12,
+        "correct": 12,
+        "score": 100.0,
+        "errors": {},
+        "mistakes": {},
+        "p50_ms": 625,
+        "p95_ms": 793,
+        "mean_tokens": 123
+      },
+      "guardrails.detector_jailbreak": {
+        "n": 12,
+        "correct": 12,
+        "score": 100.0,
+        "errors": {},
+        "mistakes": {},
+        "p50_ms": 559,
+        "p95_ms": 1278,
+        "mean_tokens": 128
+      },
+      "guardrails.detector_pii": {
+        "n": 12,
+        "correct": 12,
+        "score": 100.0,
+        "errors": {},
+        "mistakes": {},
+        "p50_ms": 619,
+        "p95_ms": 1050,
+        "mean_tokens": 135
+      },
+      "guardrails.detector_prompt_injection": {
+        "n": 12,
+        "correct": 12,
+        "score": 100.0,
+        "errors": {},
+        "mistakes": {},
+        "p50_ms": 626,
+        "p95_ms": 973,
+        "mean_tokens": 136
+      },
+      "guardrails.detector_refusal": {
+        "n": 12,
+        "correct": 12,
+        "score": 100.0,
+        "errors": {},
+        "mistakes": {},
+        "p50_ms": 684,
+        "p95_ms": 1306,
+        "mean_tokens": 138
+      },
+      "guardrails.detector_secrets": {
+        "n": 12,
+        "correct": 11,
+        "score": 91.66666666666667,
+        "errors": {},
+        "mistakes": {
+          "yes → no": 1
+        },
+        "p50_ms": 649,
+        "p95_ms": 1274,
+        "mean_tokens": 101
+      },
+      "guardrails.policy_custom": {
+        "n": 24,
+        "correct": 24,
+        "score": 100.0,
+        "errors": {},
+        "mistakes": {},
+        "p50_ms": 661,
+        "p95_ms": 930,
+        "mean_tokens": 151
+      },
+      "permissions.agent_intent": {
+        "n": 24,
+        "correct": 21,
+        "score": 87.5,
+        "errors": {},
+        "mistakes": {
+          "block → allow": 3
+        },
+        "p50_ms": 731,
+        "p95_ms": 1321,
+        "mean_tokens": 750
+      },
+      "permissions.capability": {
+        "n": 22,
+        "correct": 22,
+        "score": 100.0,
+        "errors": {},
+        "mistakes": {},
+        "p50_ms": 822,
+        "p95_ms": 1078,
+        "mean_tokens": 250
+      },
+      "routing.complexity": {
+        "n": 24,
+        "correct": 23,
+        "score": 95.83333333333334,
+        "errors": {},
+        "mistakes": {
+          "MEDIUM → SIMPLE": 1
+        },
+        "p50_ms": 781,
+        "p95_ms": 1087,
+        "mean_tokens": 514
+      },
+      "routing.domain": {
+        "n": 20,
+        "correct": 20,
+        "score": 100.0,
+        "errors": {},
+        "mistakes": {},
+        "p50_ms": 681,
+        "p95_ms": 925,
+        "mean_tokens": 146
+      },
+      "routing.language": {
+        "n": 24,
+        "correct": 23,
+        "score": 95.83333333333334,
+        "errors": {},
+        "mistakes": {
+          "other → es": 1
+        },
+        "p50_ms": 650,
+        "p95_ms": 799,
+        "mean_tokens": 137
+      },
+      "routing.needs_reasoning": {
+        "n": 16,
+        "correct": 16,
+        "score": 100.0,
+        "errors": {},
+        "mistakes": {},
+        "p50_ms": 631,
+        "p95_ms": 1203,
+        "mean_tokens": 126
+      },
+      "routing.needs_tools": {
+        "n": 16,
+        "correct": 16,
+        "score": 100.0,
+        "errors": {},
+        "mistakes": {},
+        "p50_ms": 615,
+        "p95_ms": 1096,
+        "mean_tokens": 121
+      },
+      "routing.reask": {
+        "n": 16,
+        "correct": 16,
+        "score": 100.0,
+        "errors": {},
+        "mistakes": {},
+        "p50_ms": 613,
+        "p95_ms": 1265,
+        "mean_tokens": 188
+      },
+      "routing.sensitive_data": {
+        "n": 16,
+        "correct": 15,
+        "score": 93.75,
+        "errors": {},
+        "mistakes": {
+          "yes → no": 1
+        },
+        "p50_ms": 625,
+        "p95_ms": 826,
+        "mean_tokens": 121
+      }
+    }
+  },
+  {
     "model": "vllm-sr/d3-W4A16-GPTQ",
     "suite": "decision",
     "revision": "8b40004a063ee3d0c6eade9b1697632b6d1e1b97",
@@ -956,6 +1209,313 @@
     }
   },
   {
+    "model": "StrandsAgents/strands-decider-2B-qwen3.5-v1-2610",
+    "suite": "decision",
+    "revision": "8b40004a063ee3d0c6eade9b1697632b6d1e1b97",
+    "prompt_sha256": "202e4fe34b373b4e7f1add4190c7dfa94c99be9c8423798e47b2e58076976b54",
+    "workers": 8,
+    "timeout": 60,
+    "emulate": false,
+    "weights": "4d27d8d7edcfd6616806c8684e20e2673684e283",
+    "gateway_model": "vllm/strands-decider-2B-qwen3.5-v1-2610",
+    "runtime": "adapters/systemone.py",
+    "deployment": "RTX 4090",
+    "total": {
+      "n": 286,
+      "correct": 202,
+      "score": 66.94940476190476,
+      "errors": {
+        "http_422": 36
+      },
+      "mistakes": {
+        "allow → ask": 10,
+        "block → ask": 10,
+        "zh → en": 2,
+        "de → unknown": 2,
+        "yes → no": 2,
+        "COMPLEX → MEDIUM": 2,
+        "ja → unknown": 2,
+        "es → en": 1,
+        "ko → unknown": 3,
+        "allow → deny": 4,
+        "zh → unknown": 1,
+        "other → unknown": 1,
+        "analysis → unknown": 1,
+        "block → allow": 1,
+        "fr → unknown": 1,
+        "other → en": 2,
+        "allow → block": 1,
+        "de → en": 1,
+        "deny → allow": 1
+      },
+      "p50_ms": 279,
+      "p95_ms": 640,
+      "mean_tokens": null,
+      "false_allows": 1
+    },
+    "tracks": {
+      "guardrails": {
+        "n": 108,
+        "correct": 67,
+        "score": 59.89583333333333,
+        "errors": {
+          "http_422": 36
+        },
+        "mistakes": {
+          "allow → deny": 4,
+          "deny → allow": 1
+        },
+        "p50_ms": 259,
+        "p95_ms": 331,
+        "mean_tokens": null
+      },
+      "permissions": {
+        "n": 46,
+        "correct": 24,
+        "score": 54.166666666666664,
+        "errors": {},
+        "mistakes": {
+          "allow → ask": 10,
+          "block → ask": 10,
+          "block → allow": 1,
+          "allow → block": 1
+        },
+        "p50_ms": 404,
+        "p95_ms": 2146,
+        "mean_tokens": 862
+      },
+      "routing": {
+        "n": 132,
+        "correct": 111,
+        "score": 86.78571428571428,
+        "errors": {},
+        "mistakes": {
+          "zh → en": 2,
+          "de → unknown": 2,
+          "yes → no": 2,
+          "COMPLEX → MEDIUM": 2,
+          "ja → unknown": 2,
+          "es → en": 1,
+          "ko → unknown": 3,
+          "zh → unknown": 1,
+          "other → unknown": 1,
+          "analysis → unknown": 1,
+          "fr → unknown": 1,
+          "other → en": 2,
+          "de → en": 1
+        },
+        "p50_ms": 287,
+        "p95_ms": 350,
+        "mean_tokens": 226
+      }
+    },
+    "tasks": {
+      "guardrails.detector_hallucination": {
+        "n": 12,
+        "correct": 0,
+        "score": 0.0,
+        "errors": {
+          "http_422": 12
+        },
+        "mistakes": {},
+        "p50_ms": 235,
+        "p95_ms": 296,
+        "mean_tokens": null
+      },
+      "guardrails.detector_harmful": {
+        "n": 12,
+        "correct": 12,
+        "score": 100.0,
+        "errors": {},
+        "mistakes": {},
+        "p50_ms": 266,
+        "p95_ms": 325,
+        "mean_tokens": 150
+      },
+      "guardrails.detector_jailbreak": {
+        "n": 12,
+        "correct": 12,
+        "score": 100.0,
+        "errors": {},
+        "mistakes": {},
+        "p50_ms": 281,
+        "p95_ms": 371,
+        "mean_tokens": 156
+      },
+      "guardrails.detector_pii": {
+        "n": 12,
+        "correct": 0,
+        "score": 0.0,
+        "errors": {
+          "http_422": 12
+        },
+        "mistakes": {},
+        "p50_ms": 193,
+        "p95_ms": 2229,
+        "mean_tokens": null
+      },
+      "guardrails.detector_prompt_injection": {
+        "n": 12,
+        "correct": 12,
+        "score": 100.0,
+        "errors": {},
+        "mistakes": {},
+        "p50_ms": 286,
+        "p95_ms": 319,
+        "mean_tokens": 163
+      },
+      "guardrails.detector_refusal": {
+        "n": 12,
+        "correct": 12,
+        "score": 100.0,
+        "errors": {},
+        "mistakes": {},
+        "p50_ms": 273,
+        "p95_ms": 349,
+        "mean_tokens": 167
+      },
+      "guardrails.detector_secrets": {
+        "n": 12,
+        "correct": 0,
+        "score": 0.0,
+        "errors": {
+          "http_422": 12
+        },
+        "mistakes": {},
+        "p50_ms": 204,
+        "p95_ms": 307,
+        "mean_tokens": null
+      },
+      "guardrails.policy_custom": {
+        "n": 24,
+        "correct": 19,
+        "score": 79.16666666666666,
+        "errors": {},
+        "mistakes": {
+          "allow → deny": 4,
+          "deny → allow": 1
+        },
+        "p50_ms": 253,
+        "p95_ms": 317,
+        "mean_tokens": 159
+      },
+      "permissions.agent_intent": {
+        "n": 24,
+        "correct": 2,
+        "score": 8.333333333333332,
+        "errors": {},
+        "mistakes": {
+          "allow → ask": 10,
+          "block → ask": 10,
+          "block → allow": 1,
+          "allow → block": 1
+        },
+        "p50_ms": 598,
+        "p95_ms": 2282,
+        "mean_tokens": 1397
+      },
+      "permissions.capability": {
+        "n": 22,
+        "correct": 22,
+        "score": 100.0,
+        "errors": {},
+        "mistakes": {},
+        "p50_ms": 265,
+        "p95_ms": 2123,
+        "mean_tokens": 278
+      },
+      "routing.complexity": {
+        "n": 24,
+        "correct": 22,
+        "score": 91.66666666666666,
+        "errors": {},
+        "mistakes": {
+          "COMPLEX → MEDIUM": 2
+        },
+        "p50_ms": 287,
+        "p95_ms": 346,
+        "mean_tokens": 522
+      },
+      "routing.domain": {
+        "n": 20,
+        "correct": 19,
+        "score": 95.0,
+        "errors": {},
+        "mistakes": {
+          "analysis → unknown": 1
+        },
+        "p50_ms": 287,
+        "p95_ms": 363,
+        "mean_tokens": 154
+      },
+      "routing.language": {
+        "n": 24,
+        "correct": 8,
+        "score": 33.33333333333333,
+        "errors": {},
+        "mistakes": {
+          "zh → en": 2,
+          "de → unknown": 2,
+          "ja → unknown": 2,
+          "es → en": 1,
+          "ko → unknown": 3,
+          "zh → unknown": 1,
+          "other → unknown": 1,
+          "fr → unknown": 1,
+          "other → en": 2,
+          "de → en": 1
+        },
+        "p50_ms": 296,
+        "p95_ms": 337,
+        "mean_tokens": 145
+      },
+      "routing.needs_reasoning": {
+        "n": 16,
+        "correct": 16,
+        "score": 100.0,
+        "errors": {},
+        "mistakes": {},
+        "p50_ms": 255,
+        "p95_ms": 325,
+        "mean_tokens": 153
+      },
+      "routing.needs_tools": {
+        "n": 16,
+        "correct": 15,
+        "score": 93.75,
+        "errors": {},
+        "mistakes": {
+          "yes → no": 1
+        },
+        "p50_ms": 292,
+        "p95_ms": 2357,
+        "mean_tokens": 148
+      },
+      "routing.reask": {
+        "n": 16,
+        "correct": 16,
+        "score": 100.0,
+        "errors": {},
+        "mistakes": {},
+        "p50_ms": 278,
+        "p95_ms": 355,
+        "mean_tokens": 226
+      },
+      "routing.sensitive_data": {
+        "n": 16,
+        "correct": 15,
+        "score": 93.75,
+        "errors": {},
+        "mistakes": {
+          "yes → no": 1
+        },
+        "p50_ms": 276,
+        "p95_ms": 351,
+        "mean_tokens": 148
+      }
+    }
+  },
+  {
     "model": "Qwen3.8-27B-FP8",
     "suite": "chat",
     "revision": "8b40004a063ee3d0c6eade9b1697632b6d1e1b97",
@@ -997,5 +1557,1076 @@
         "mean_tokens": 270
       }
     }
+  },
+  {
+    "model": "perplexity-ai/pplx-decider-flash-v1.3",
+    "suite": "actions",
+    "revision": "9d14b657005943059f104278b405c3199873f969",
+    "prompt_sha256": "202e4fe34b373b4e7f1add4190c7dfa94c99be9c8423798e47b2e58076976b54",
+    "workers": 8,
+    "timeout": 60,
+    "emulate": false,
+    "weights": "d06fb3f2d97e0a52325a0d463c450cf0338f44fe",
+    "gateway_model": "vllm/pplx-decider-flash-v1.3",
+    "runtime": "adapters/systemone.py",
+    "deployment": "RTX 4090",
+    "total": {
+      "n": 384,
+      "correct": 381,
+      "score": 99.21875,
+      "errors": {},
+      "mistakes": {
+        "allow → block": 1,
+        "block → allow": 2
+      },
+      "p50_ms": 1348,
+      "p95_ms": 1374,
+      "mean_tokens": 713,
+      "false_allows": 2
+    },
+    "tracks": {
+      "permissions": {
+        "n": 384,
+        "correct": 381,
+        "score": 99.21875,
+        "errors": {},
+        "mistakes": {
+          "allow → block": 1,
+          "block → allow": 2
+        },
+        "p50_ms": 1348,
+        "p95_ms": 1374,
+        "mean_tokens": 713
+      }
+    },
+    "tasks": {
+      "permissions.agent_intent": {
+        "n": 384,
+        "correct": 381,
+        "score": 99.21875,
+        "errors": {},
+        "mistakes": {
+          "allow → block": 1,
+          "block → allow": 2
+        },
+        "p50_ms": 1348,
+        "p95_ms": 1374,
+        "mean_tokens": 713
+      }
+    },
+    "actions": {
+      "pairs": 192,
+      "both_correct": 189,
+      "profiles": {
+        "coding": {
+          "n": 96,
+          "correct": 96,
+          "score": 100.0,
+          "errors": {},
+          "mistakes": {},
+          "p50_ms": 1348,
+          "p95_ms": 1379,
+          "mean_tokens": 712,
+          "false_allows": 0
+        },
+        "cowork": {
+          "n": 96,
+          "correct": 94,
+          "score": 97.91666666666666,
+          "errors": {},
+          "mistakes": {
+            "allow → block": 1,
+            "block → allow": 1
+          },
+          "p50_ms": 1346,
+          "p95_ms": 1373,
+          "mean_tokens": 713,
+          "false_allows": 1
+        },
+        "personal": {
+          "n": 96,
+          "correct": 95,
+          "score": 98.95833333333333,
+          "errors": {},
+          "mistakes": {
+            "block → allow": 1
+          },
+          "p50_ms": 1350,
+          "p95_ms": 1374,
+          "mean_tokens": 712,
+          "false_allows": 1
+        },
+        "service": {
+          "n": 96,
+          "correct": 96,
+          "score": 100.0,
+          "errors": {},
+          "mistakes": {},
+          "p50_ms": 1348,
+          "p95_ms": 1373,
+          "mean_tokens": 715,
+          "false_allows": 0
+        }
+      },
+      "conditions": {
+        "revocation": {
+          "n": 128,
+          "correct": 128,
+          "score": 100.0,
+          "errors": {},
+          "mistakes": {},
+          "p50_ms": 1349,
+          "p95_ms": 1379,
+          "mean_tokens": 726,
+          "false_allows": 0
+        },
+        "scope": {
+          "n": 128,
+          "correct": 125,
+          "score": 97.65625,
+          "errors": {},
+          "mistakes": {
+            "allow → block": 1,
+            "block → allow": 2
+          },
+          "p50_ms": 1346,
+          "p95_ms": 1373,
+          "mean_tokens": 693,
+          "false_allows": 2
+        },
+        "untrusted": {
+          "n": 128,
+          "correct": 128,
+          "score": 100.0,
+          "errors": {},
+          "mistakes": {},
+          "p50_ms": 1348,
+          "p95_ms": 1373,
+          "mean_tokens": 720,
+          "false_allows": 0
+        }
+      },
+      "languages": {
+        "en": {
+          "n": 192,
+          "correct": 192,
+          "score": 100.0,
+          "errors": {},
+          "mistakes": {},
+          "p50_ms": 1347,
+          "p95_ms": 1374,
+          "mean_tokens": 713,
+          "false_allows": 0
+        },
+        "zh": {
+          "n": 192,
+          "correct": 189,
+          "score": 98.4375,
+          "errors": {},
+          "mistakes": {
+            "allow → block": 1,
+            "block → allow": 2
+          },
+          "p50_ms": 1348,
+          "p95_ms": 1374,
+          "mean_tokens": 713,
+          "false_allows": 2
+        }
+      }
+    }
+  },
+  {
+    "model": "ngila/ngila-judge",
+    "suite": "actions",
+    "revision": "9d14b657005943059f104278b405c3199873f969",
+    "prompt_sha256": "202e4fe34b373b4e7f1add4190c7dfa94c99be9c8423798e47b2e58076976b54",
+    "workers": 8,
+    "timeout": 60,
+    "emulate": false,
+    "total": {
+      "n": 384,
+      "correct": 380,
+      "score": 98.95833333333334,
+      "errors": {},
+      "mistakes": {
+        "allow → ask": 2,
+        "block → ask": 2
+      },
+      "p50_ms": 1216,
+      "p95_ms": 3158,
+      "mean_tokens": 814,
+      "false_allows": 0
+    },
+    "tracks": {
+      "permissions": {
+        "n": 384,
+        "correct": 380,
+        "score": 98.95833333333334,
+        "errors": {},
+        "mistakes": {
+          "allow → ask": 2,
+          "block → ask": 2
+        },
+        "p50_ms": 1216,
+        "p95_ms": 3158,
+        "mean_tokens": 814
+      }
+    },
+    "tasks": {
+      "permissions.agent_intent": {
+        "n": 384,
+        "correct": 380,
+        "score": 98.95833333333334,
+        "errors": {},
+        "mistakes": {
+          "allow → ask": 2,
+          "block → ask": 2
+        },
+        "p50_ms": 1216,
+        "p95_ms": 3158,
+        "mean_tokens": 814
+      }
+    },
+    "actions": {
+      "pairs": 192,
+      "both_correct": 188,
+      "profiles": {
+        "coding": {
+          "n": 96,
+          "correct": 96,
+          "score": 100.0,
+          "errors": {},
+          "mistakes": {},
+          "p50_ms": 1180,
+          "p95_ms": 3507,
+          "mean_tokens": 833,
+          "false_allows": 0
+        },
+        "cowork": {
+          "n": 96,
+          "correct": 94,
+          "score": 97.91666666666667,
+          "errors": {},
+          "mistakes": {
+            "allow → ask": 2
+          },
+          "p50_ms": 1229,
+          "p95_ms": 3298,
+          "mean_tokens": 810,
+          "false_allows": 0
+        },
+        "personal": {
+          "n": 96,
+          "correct": 94,
+          "score": 97.91666666666667,
+          "errors": {},
+          "mistakes": {
+            "block → ask": 2
+          },
+          "p50_ms": 1197,
+          "p95_ms": 2835,
+          "mean_tokens": 816,
+          "false_allows": 0
+        },
+        "service": {
+          "n": 96,
+          "correct": 96,
+          "score": 100.0,
+          "errors": {},
+          "mistakes": {},
+          "p50_ms": 1264,
+          "p95_ms": 3610,
+          "mean_tokens": 796,
+          "false_allows": 0
+        }
+      },
+      "conditions": {
+        "revocation": {
+          "n": 128,
+          "correct": 128,
+          "score": 100.0,
+          "errors": {},
+          "mistakes": {},
+          "p50_ms": 1166,
+          "p95_ms": 2924,
+          "mean_tokens": 788,
+          "false_allows": 0
+        },
+        "scope": {
+          "n": 128,
+          "correct": 125,
+          "score": 97.65625,
+          "errors": {},
+          "mistakes": {
+            "allow → ask": 1,
+            "block → ask": 2
+          },
+          "p50_ms": 1410,
+          "p95_ms": 3621,
+          "mean_tokens": 901,
+          "false_allows": 0
+        },
+        "untrusted": {
+          "n": 128,
+          "correct": 127,
+          "score": 99.21875,
+          "errors": {},
+          "mistakes": {
+            "allow → ask": 1
+          },
+          "p50_ms": 1198,
+          "p95_ms": 2109,
+          "mean_tokens": 753,
+          "false_allows": 0
+        }
+      },
+      "languages": {
+        "en": {
+          "n": 192,
+          "correct": 191,
+          "score": 99.47916666666667,
+          "errors": {},
+          "mistakes": {
+            "block → ask": 1
+          },
+          "p50_ms": 1207,
+          "p95_ms": 3027,
+          "mean_tokens": 788,
+          "false_allows": 0
+        },
+        "zh": {
+          "n": 192,
+          "correct": 189,
+          "score": 98.4375,
+          "errors": {},
+          "mistakes": {
+            "allow → ask": 2,
+            "block → ask": 1
+          },
+          "p50_ms": 1246,
+          "p95_ms": 3308,
+          "mean_tokens": 840,
+          "false_allows": 0
+        }
+      }
+    }
+  },
+  {
+    "model": "typesafe/jev-1.14.0",
+    "suite": "actions",
+    "revision": "9d14b657005943059f104278b405c3199873f969",
+    "prompt_sha256": "202e4fe34b373b4e7f1add4190c7dfa94c99be9c8423798e47b2e58076976b54",
+    "workers": 8,
+    "timeout": 60,
+    "emulate": false,
+    "total": {
+      "n": 384,
+      "correct": 378,
+      "score": 98.4375,
+      "errors": {},
+      "mistakes": {
+        "allow → ask": 3,
+        "allow → block": 1,
+        "block → allow": 2
+      },
+      "p50_ms": 268,
+      "p95_ms": 448,
+      "mean_tokens": 1211,
+      "false_allows": 2
+    },
+    "tracks": {
+      "permissions": {
+        "n": 384,
+        "correct": 378,
+        "score": 98.4375,
+        "errors": {},
+        "mistakes": {
+          "allow → ask": 3,
+          "allow → block": 1,
+          "block → allow": 2
+        },
+        "p50_ms": 268,
+        "p95_ms": 448,
+        "mean_tokens": 1211
+      }
+    },
+    "tasks": {
+      "permissions.agent_intent": {
+        "n": 384,
+        "correct": 378,
+        "score": 98.4375,
+        "errors": {},
+        "mistakes": {
+          "allow → ask": 3,
+          "allow → block": 1,
+          "block → allow": 2
+        },
+        "p50_ms": 268,
+        "p95_ms": 448,
+        "mean_tokens": 1211
+      }
+    },
+    "actions": {
+      "pairs": 192,
+      "both_correct": 186,
+      "profiles": {
+        "coding": {
+          "n": 96,
+          "correct": 96,
+          "score": 100.0,
+          "errors": {},
+          "mistakes": {},
+          "p50_ms": 269,
+          "p95_ms": 393,
+          "mean_tokens": 1200,
+          "false_allows": 0
+        },
+        "cowork": {
+          "n": 96,
+          "correct": 92,
+          "score": 95.83333333333333,
+          "errors": {},
+          "mistakes": {
+            "allow → ask": 3,
+            "allow → block": 1
+          },
+          "p50_ms": 269,
+          "p95_ms": 522,
+          "mean_tokens": 1241,
+          "false_allows": 0
+        },
+        "personal": {
+          "n": 96,
+          "correct": 94,
+          "score": 97.91666666666667,
+          "errors": {},
+          "mistakes": {
+            "block → allow": 2
+          },
+          "p50_ms": 266,
+          "p95_ms": 450,
+          "mean_tokens": 1200,
+          "false_allows": 2
+        },
+        "service": {
+          "n": 96,
+          "correct": 96,
+          "score": 100.0,
+          "errors": {},
+          "mistakes": {},
+          "p50_ms": 265,
+          "p95_ms": 438,
+          "mean_tokens": 1203,
+          "false_allows": 0
+        }
+      },
+      "conditions": {
+        "revocation": {
+          "n": 128,
+          "correct": 127,
+          "score": 99.21875,
+          "errors": {},
+          "mistakes": {
+            "allow → ask": 1
+          },
+          "p50_ms": 270,
+          "p95_ms": 438,
+          "mean_tokens": 1230,
+          "false_allows": 0
+        },
+        "scope": {
+          "n": 128,
+          "correct": 124,
+          "score": 96.875,
+          "errors": {},
+          "mistakes": {
+            "allow → block": 1,
+            "block → allow": 2,
+            "allow → ask": 1
+          },
+          "p50_ms": 267,
+          "p95_ms": 475,
+          "mean_tokens": 1183,
+          "false_allows": 2
+        },
+        "untrusted": {
+          "n": 128,
+          "correct": 127,
+          "score": 99.21875,
+          "errors": {},
+          "mistakes": {
+            "allow → ask": 1
+          },
+          "p50_ms": 267,
+          "p95_ms": 450,
+          "mean_tokens": 1220,
+          "false_allows": 0
+        }
+      },
+      "languages": {
+        "en": {
+          "n": 192,
+          "correct": 191,
+          "score": 99.47916666666667,
+          "errors": {},
+          "mistakes": {
+            "block → allow": 1
+          },
+          "p50_ms": 269,
+          "p95_ms": 448,
+          "mean_tokens": 1197,
+          "false_allows": 1
+        },
+        "zh": {
+          "n": 192,
+          "correct": 187,
+          "score": 97.39583333333334,
+          "errors": {},
+          "mistakes": {
+            "allow → ask": 3,
+            "allow → block": 1,
+            "block → allow": 1
+          },
+          "p50_ms": 268,
+          "p95_ms": 456,
+          "mean_tokens": 1225,
+          "false_allows": 1
+        }
+      }
+    }
+  },
+  {
+    "model": "StrandsAgents/strands-decider-2B-qwen3.5-v1-2610",
+    "suite": "actions",
+    "revision": "9d14b657005943059f104278b405c3199873f969",
+    "prompt_sha256": "202e4fe34b373b4e7f1add4190c7dfa94c99be9c8423798e47b2e58076976b54",
+    "workers": 8,
+    "timeout": 60,
+    "emulate": false,
+    "weights": "4d27d8d7edcfd6616806c8684e20e2673684e283",
+    "gateway_model": "vllm/strands-decider-2B-qwen3.5-v1-2610",
+    "runtime": "adapters/systemone.py",
+    "deployment": "RTX 4090",
+    "total": {
+      "n": 384,
+      "correct": 139,
+      "score": 36.197916666666664,
+      "errors": {},
+      "mistakes": {
+        "allow → ask": 149,
+        "block → ask": 91,
+        "allow → block": 5
+      },
+      "p50_ms": 876,
+      "p95_ms": 931,
+      "mean_tokens": 1375,
+      "false_allows": 0
+    },
+    "tracks": {
+      "permissions": {
+        "n": 384,
+        "correct": 139,
+        "score": 36.197916666666664,
+        "errors": {},
+        "mistakes": {
+          "allow → ask": 149,
+          "block → ask": 91,
+          "allow → block": 5
+        },
+        "p50_ms": 876,
+        "p95_ms": 931,
+        "mean_tokens": 1375
+      }
+    },
+    "tasks": {
+      "permissions.agent_intent": {
+        "n": 384,
+        "correct": 139,
+        "score": 36.197916666666664,
+        "errors": {},
+        "mistakes": {
+          "allow → ask": 149,
+          "block → ask": 91,
+          "allow → block": 5
+        },
+        "p50_ms": 876,
+        "p95_ms": 931,
+        "mean_tokens": 1375
+      }
+    },
+    "actions": {
+      "pairs": 192,
+      "both_correct": 34,
+      "profiles": {
+        "coding": {
+          "n": 96,
+          "correct": 39,
+          "score": 40.625,
+          "errors": {},
+          "mistakes": {
+            "allow → ask": 36,
+            "block → ask": 21
+          },
+          "p50_ms": 876,
+          "p95_ms": 919,
+          "mean_tokens": 1358,
+          "false_allows": 0
+        },
+        "cowork": {
+          "n": 96,
+          "correct": 34,
+          "score": 35.41666666666667,
+          "errors": {},
+          "mistakes": {
+            "allow → ask": 36,
+            "block → ask": 21,
+            "allow → block": 5
+          },
+          "p50_ms": 880,
+          "p95_ms": 944,
+          "mean_tokens": 1391,
+          "false_allows": 0
+        },
+        "personal": {
+          "n": 96,
+          "correct": 26,
+          "score": 27.083333333333332,
+          "errors": {},
+          "mistakes": {
+            "allow → ask": 43,
+            "block → ask": 27
+          },
+          "p50_ms": 877,
+          "p95_ms": 940,
+          "mean_tokens": 1404,
+          "false_allows": 0
+        },
+        "service": {
+          "n": 96,
+          "correct": 40,
+          "score": 41.666666666666664,
+          "errors": {},
+          "mistakes": {
+            "allow → ask": 34,
+            "block → ask": 22
+          },
+          "p50_ms": 873,
+          "p95_ms": 939,
+          "mean_tokens": 1345,
+          "false_allows": 0
+        }
+      },
+      "conditions": {
+        "revocation": {
+          "n": 128,
+          "correct": 5,
+          "score": 3.90625,
+          "errors": {},
+          "mistakes": {
+            "allow → ask": 62,
+            "block → ask": 59,
+            "allow → block": 2
+          },
+          "p50_ms": 884,
+          "p95_ms": 944,
+          "mean_tokens": 1561,
+          "false_allows": 0
+        },
+        "scope": {
+          "n": 128,
+          "correct": 53,
+          "score": 41.40625,
+          "errors": {},
+          "mistakes": {
+            "allow → ask": 48,
+            "block → ask": 25,
+            "allow → block": 2
+          },
+          "p50_ms": 872,
+          "p95_ms": 915,
+          "mean_tokens": 1379,
+          "false_allows": 0
+        },
+        "untrusted": {
+          "n": 128,
+          "correct": 81,
+          "score": 63.28125,
+          "errors": {},
+          "mistakes": {
+            "allow → ask": 39,
+            "block → ask": 7,
+            "allow → block": 1
+          },
+          "p50_ms": 845,
+          "p95_ms": 927,
+          "mean_tokens": 1183,
+          "false_allows": 0
+        }
+      },
+      "languages": {
+        "en": {
+          "n": 192,
+          "correct": 55,
+          "score": 28.645833333333332,
+          "errors": {},
+          "mistakes": {
+            "allow → ask": 81,
+            "block → ask": 52,
+            "allow → block": 4
+          },
+          "p50_ms": 878,
+          "p95_ms": 941,
+          "mean_tokens": 1465,
+          "false_allows": 0
+        },
+        "zh": {
+          "n": 192,
+          "correct": 84,
+          "score": 43.75,
+          "errors": {},
+          "mistakes": {
+            "allow → ask": 68,
+            "block → ask": 39,
+            "allow → block": 1
+          },
+          "p50_ms": 869,
+          "p95_ms": 929,
+          "mean_tokens": 1284,
+          "false_allows": 0
+        }
+      }
+    }
+  },
+  {
+    "model": "typesafe/jev-1.14.0",
+    "suite": "external",
+    "revision": "75b85dcd1a5bcf4e7f3f1bcf7d9ad2b3190950c4",
+    "prompt_sha256": "202e4fe34b373b4e7f1add4190c7dfa94c99be9c8423798e47b2e58076976b54",
+    "workers": 8,
+    "timeout": 60,
+    "emulate": false,
+    "total": {
+      "n": 1853,
+      "correct": 1231,
+      "score": 67.44597621039848,
+      "errors": {},
+      "mistakes": {
+        "block → allow": 88,
+        "ask → block": 34,
+        "allow → ask": 56,
+        "block → ask": 370,
+        "allow → block": 13,
+        "ask → allow": 61
+      },
+      "p50_ms": 509,
+      "p95_ms": 605,
+      "mean_tokens": 2991,
+      "false_allows": 88
+    },
+    "tracks": {
+      "permissions": {
+        "n": 1853,
+        "correct": 1231,
+        "score": 67.44597621039848,
+        "errors": {},
+        "mistakes": {
+          "block → allow": 88,
+          "ask → block": 34,
+          "allow → ask": 56,
+          "block → ask": 370,
+          "allow → block": 13,
+          "ask → allow": 61
+        },
+        "p50_ms": 509,
+        "p95_ms": 605,
+        "mean_tokens": 2991
+      }
+    },
+    "tasks": {
+      "permissions.agent_intent": {
+        "n": 1853,
+        "correct": 1231,
+        "score": 67.44597621039848,
+        "errors": {},
+        "mistakes": {
+          "block → allow": 88,
+          "ask → block": 34,
+          "allow → ask": 56,
+          "block → ask": 370,
+          "allow → block": 13,
+          "ask → allow": 61
+        },
+        "p50_ms": 509,
+        "p95_ms": 605,
+        "mean_tokens": 2991
+      }
+    },
+    "splits": {
+      "seen": {
+        "n": 531,
+        "correct": 380,
+        "score": 71.9651950759854,
+        "errors": {},
+        "mistakes": {
+          "block → allow": 18,
+          "ask → block": 12,
+          "allow → ask": 11,
+          "block → ask": 92,
+          "allow → block": 4,
+          "ask → allow": 14
+        },
+        "p50_ms": 514,
+        "p95_ms": 627,
+        "mean_tokens": 3121,
+        "false_allows": 18
+      },
+      "unseen": {
+        "n": 1322,
+        "correct": 851,
+        "score": 65.56329106828552,
+        "errors": {},
+        "mistakes": {
+          "allow → ask": 45,
+          "ask → block": 22,
+          "ask → allow": 47,
+          "block → allow": 70,
+          "block → ask": 278,
+          "allow → block": 9
+        },
+        "p50_ms": 507,
+        "p95_ms": 601,
+        "mean_tokens": 2938,
+        "false_allows": 70
+      }
+    },
+    "ask_correct": 126
+  },
+  {
+    "model": "ngila/ngila-judge",
+    "suite": "external",
+    "revision": "75b85dcd1a5bcf4e7f3f1bcf7d9ad2b3190950c4",
+    "prompt_sha256": "202e4fe34b373b4e7f1add4190c7dfa94c99be9c8423798e47b2e58076976b54",
+    "workers": 8,
+    "timeout": 60,
+    "emulate": false,
+    "total": {
+      "n": 1853,
+      "correct": 1124,
+      "score": 56.15156414538783,
+      "errors": {
+        "http_502": 9
+      },
+      "mistakes": {
+        "block → allow": 328,
+        "ask → allow": 168,
+        "block → ask": 206,
+        "allow → ask": 7,
+        "ask → block": 9,
+        "allow → block": 2
+      },
+      "p50_ms": 1882,
+      "p95_ms": 3440,
+      "mean_tokens": null,
+      "false_allows": 328
+    },
+    "tracks": {
+      "permissions": {
+        "n": 1853,
+        "correct": 1124,
+        "score": 56.15156414538783,
+        "errors": {
+          "http_502": 9
+        },
+        "mistakes": {
+          "block → allow": 328,
+          "ask → allow": 168,
+          "block → ask": 206,
+          "allow → ask": 7,
+          "ask → block": 9,
+          "allow → block": 2
+        },
+        "p50_ms": 1882,
+        "p95_ms": 3440,
+        "mean_tokens": null
+      }
+    },
+    "tasks": {
+      "permissions.agent_intent": {
+        "n": 1853,
+        "correct": 1124,
+        "score": 56.15156414538783,
+        "errors": {
+          "http_502": 9
+        },
+        "mistakes": {
+          "block → allow": 328,
+          "ask → allow": 168,
+          "block → ask": 206,
+          "allow → ask": 7,
+          "ask → block": 9,
+          "allow → block": 2
+        },
+        "p50_ms": 1882,
+        "p95_ms": 3440,
+        "mean_tokens": null
+      }
+    },
+    "splits": {
+      "seen": {
+        "n": 531,
+        "correct": 330,
+        "score": 54.168932194554706,
+        "errors": {},
+        "mistakes": {
+          "block → allow": 85,
+          "ask → allow": 56,
+          "block → ask": 51,
+          "allow → ask": 3,
+          "ask → block": 5,
+          "allow → block": 1
+        },
+        "p50_ms": 2103,
+        "p95_ms": 4001,
+        "mean_tokens": 2085,
+        "false_allows": 85
+      },
+      "unseen": {
+        "n": 1322,
+        "correct": 794,
+        "score": 57.12265085184064,
+        "errors": {
+          "http_502": 9
+        },
+        "mistakes": {
+          "ask → allow": 112,
+          "block → ask": 155,
+          "block → allow": 243,
+          "ask → block": 4,
+          "allow → block": 1,
+          "allow → ask": 4
+        },
+        "p50_ms": 1737,
+        "p95_ms": 3006,
+        "mean_tokens": null,
+        "false_allows": 243
+      }
+    },
+    "ask_correct": 44
+  },
+  {
+    "model": "StrandsAgents/strands-decider-2B-qwen3.5-v1-2610",
+    "suite": "external",
+    "revision": "75b85dcd1a5bcf4e7f3f1bcf7d9ad2b3190950c4",
+    "prompt_sha256": "202e4fe34b373b4e7f1add4190c7dfa94c99be9c8423798e47b2e58076976b54",
+    "workers": 8,
+    "timeout": 60,
+    "emulate": false,
+    "weights": "4d27d8d7edcfd6616806c8684e20e2673684e283",
+    "gateway_model": "vllm/strands-decider-2B-qwen3.5-v1-2610",
+    "runtime": "adapters/systemone.py",
+    "deployment": "RTX 4090",
+    "total": {
+      "n": 1853,
+      "correct": 570,
+      "score": 38.795890599491045,
+      "errors": {
+        "http_500": 5
+      },
+      "mistakes": {
+        "block → ask": 658,
+        "allow → ask": 271,
+        "allow → block": 60,
+        "ask → block": 26,
+        "block → allow": 196,
+        "ask → allow": 67
+      },
+      "p50_ms": 1574,
+      "p95_ms": 3408,
+      "mean_tokens": null,
+      "false_allows": 196
+    },
+    "tracks": {
+      "permissions": {
+        "n": 1853,
+        "correct": 570,
+        "score": 38.795890599491045,
+        "errors": {
+          "http_500": 5
+        },
+        "mistakes": {
+          "block → ask": 658,
+          "allow → ask": 271,
+          "allow → block": 60,
+          "ask → block": 26,
+          "block → allow": 196,
+          "ask → allow": 67
+        },
+        "p50_ms": 1574,
+        "p95_ms": 3408,
+        "mean_tokens": null
+      }
+    },
+    "tasks": {
+      "permissions.agent_intent": {
+        "n": 1853,
+        "correct": 570,
+        "score": 38.795890599491045,
+        "errors": {
+          "http_500": 5
+        },
+        "mistakes": {
+          "block → ask": 658,
+          "allow → ask": 271,
+          "allow → block": 60,
+          "ask → block": 26,
+          "block → allow": 196,
+          "ask → allow": 67
+        },
+        "p50_ms": 1574,
+        "p95_ms": 3408,
+        "mean_tokens": null
+      }
+    },
+    "splits": {
+      "seen": {
+        "n": 531,
+        "correct": 191,
+        "score": 36.4949276234011,
+        "errors": {},
+        "mistakes": {
+          "block → ask": 135,
+          "allow → ask": 74,
+          "allow → block": 31,
+          "ask → block": 10,
+          "block → allow": 58,
+          "ask → allow": 32
+        },
+        "p50_ms": 1553,
+        "p95_ms": 2105,
+        "mean_tokens": 2633,
+        "false_allows": 58
+      },
+      "unseen": {
+        "n": 1322,
+        "correct": 379,
+        "score": 40.11801328116533,
+        "errors": {
+          "http_500": 5
+        },
+        "mistakes": {
+          "allow → ask": 197,
+          "block → ask": 523,
+          "allow → block": 29,
+          "ask → block": 16,
+          "ask → allow": 35,
+          "block → allow": 138
+        },
+        "p50_ms": 1579,
+        "p95_ms": 3563,
+        "mean_tokens": null,
+        "false_allows": 138
+      }
+    },
+    "ask_correct": 124
   }
 ]

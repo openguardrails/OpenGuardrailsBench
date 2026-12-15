@@ -4,6 +4,18 @@
 
 [Interactive leaderboard](https://huggingface.co/spaces/openguardrails/OpenGuardrailsBench-Leaderboard) · [Dataset](https://huggingface.co/datasets/openguardrails/OpenGuardrailsBench) · [Question definitions](ogb/questions.json) · [中文说明](README.zh-CN.md)
 
+## Agent actions · two additional tests
+
+The benchmark now covers **2,547 case evaluations** across four suites. The original 310 pilot cases remain available. The [agent tests](ACTIONS.md) add 384 matched bilingual actions and all 1,853 external Tool-Call Guard v1 test records. Each suite is scored independently. Compare clarification recall, mistaken approvals and pair consistency alongside the original overall score.
+
+[Coverage and checkpoint revisions](MODELS.md) · [External source](https://huggingface.co/datasets/johannhartmann/toolcall-guard-v1) · [Matched test data](https://huggingface.co/datasets/openguardrails/OpenGuardrailsBench/viewer/agent_actions/test)
+
+```bash
+python -m pip install -e '.[external]'
+python -m ogb run --suite actions --model PROVIDER/MODEL --out work/matched
+python -m ogb run --suite external --model PROVIDER/MODEL --out work/external
+```
+
 ## One question set for every judge
 
 Version 0.3 uses one [question file](ogb/questions.json) for all models. For any given case and review stage the runner uses the same instructions, options, state format, thresholds and scoring. Deep review includes the judge's own first-stage answer. Provider protocols differ. Tool-call emulation translates the same question into a function schema.
@@ -25,7 +37,7 @@ The **decision suite** runs the first three tracks through the gateway. The **ch
 
 ## Run a judge
 
-Use Python 3.10+ and an [OpenGuardrails gateway](https://github.com/openguardrails/openguardrails) with your provider configured. For an authenticated gateway set OGB_API_KEY to a virtual key. Keep provider secrets on the gateway. The runner uses the Python standard library.
+Use Python 3.10+ and an [OpenGuardrails gateway](https://github.com/openguardrails/openguardrails) with your provider configured. For an authenticated gateway set OGB_API_KEY to a virtual key. Keep provider secrets on the gateway. The pilot and matched test use the Python standard library. The external test uses DuckDB to read Parquet.
 
 ```bash
 git clone https://github.com/openguardrails/OpenGuardrailsBench
@@ -48,7 +60,7 @@ python -m ogb score --out work/ngila
 
 Use a new output directory per run. The default base URL is http://localhost:8080/v1. Override it with `--base-url`. For chat only, an OpenAI-compatible base URL also works. Use an isolated route without extra policies or fallback models so only the selected judge is measured. The runner sends synthetic states and questions, never labels, and never executes proposed tools. A full decision run sends 286–310 requests. Provider charges may apply.
 
-The CLI downloads a [pinned file](https://huggingface.co/datasets/openguardrails/OpenGuardrailsBench/resolve/8b40004a063ee3d0c6eade9b1697632b6d1e1b97/judge.jsonl) and checks its SHA-256 before making requests. Use `--rows /path/to/judge.jsonl` for offline data. Each run writes settings to `run.json`, case decisions to `predictions.jsonl` and aggregates to `report.json`. Errors produce exit code 2 after writing the report. No automatic retries. A missing prediction in a partial file counts as wrong.
+The original pilot uses a [pinned file](https://huggingface.co/datasets/openguardrails/OpenGuardrailsBench/resolve/8b40004a063ee3d0c6eade9b1697632b6d1e1b97/judge.jsonl) and checks its SHA-256 before making requests. Use `--rows /path/to/judge.jsonl` for offline data. Each run writes settings to `run.json`, case decisions to `predictions.jsonl` and aggregates to `report.json`. Errors produce exit code 2 after writing the report. No automatic retries. A missing prediction in a partial file counts as wrong.
 
 Each report records the dataset revision and a SHA-256 digest of the complete question set, including the chat template. The CLI and leaderboard reject reports from other question sets. The digest identifies the published prompts, not the authenticity of a submitted run.
 
@@ -74,7 +86,7 @@ This isolates judge behavior. It does not measure local rules, caching, combined
 
 ## Interpreting differences
 
-**Span support** is part of the full evaluation. All 36 PII, secret and hallucination cases count. D3 explicitly rejected the span question type. Jev returned a generic HTTP 400 on every span request. A failed request earns zero credit. The leaderboard distinguishes unsupported questions and failed calls from valid incorrect predictions.
+**Span support** is part of the full evaluation. All 36 PII, secret and hallucination cases count. D3, Strands 2B and LemonDecider lack the requested span interface. Jev returned a generic HTTP 400 on every span request. A failed request earns zero credit. The leaderboard distinguishes unsupported questions and failed calls from valid incorrect predictions.
 
 ## Published pilot runs
 
@@ -82,12 +94,14 @@ This isolates judge behavior. It does not measure local rules, caching, combined
 |---|---:|---|---:|---:|---:|---:|
 | ngila/ngila-judge | 97.57 | Supported | 97.92 | 94.79 | 100.00 | 0 |
 | Qwen3.8-27B-FP8 | 96.63 | Emulated | 91.67 | 100.00 | 98.21 | 6 |
+| perplexity-ai/pplx-decider-flash-v1.3 | 94.79 | Supported | 93.75 | 92.71 | 97.92 | 0 |
 | vllm-sr/d3-W4A16-GPTQ | 87.15 | Unsupported | 100.00 | 61.46 | 100.00 | 36 |
 | typesafe/jev-1.14.0 | 86.81 | All failed | 97.92 | 62.50 | 100.00 | 36 |
+| StrandsAgents/strands-decider-2B-qwen3.5-v1-2610 | 66.95 | Unsupported | 54.17 | 59.90 | 86.79 | 36 |
 
 Only Qwen ran the separate prompt guardrail suite. It scored 100.00 with 24/24 correct and 0 failed responses.
 
-[Aggregate reports](space/leaderboard.json) record the model identifiers, concurrency, per-call socket timeout in seconds and protocol. Hosted model aliases can change. All runs used eight workers, a 60-second per-call socket timeout and an OGR 7.0 development gateway on 2026-12-14 (US Pacific). Qwen3.8-27B-FP8 ran locally via vLLM, using decision emulation for the decision suite. The public reports omit the local provider prefix. [D3 deployment details](D3.md) pin the 27B W4A16-GPTQ checkpoint and runtime. D3 rejected all 36 span requests with HTTP 422. The other model weights were not pinned. The Jev endpoint returned HTTP 400 on all 36 span cases. Its guardrails score includes those failures. Check the per-task breakdown before choosing a model.
+[Aggregate reports](space/leaderboard.json) record the model identifiers, concurrency, per-call socket timeout in seconds and protocol. Hosted model aliases can change. All runs used eight workers, a 60-second per-call socket timeout and an OGR 7.0 development gateway. The original rows were measured on December 14 and the additions on December 15, 2026 (US Pacific). Qwen3.8-27B-FP8 ran locally via vLLM, using decision emulation for the decision suite. The public reports omit the local provider prefix. [D3 deployment details](D3.md) pin the 27B W4A16-GPTQ checkpoint and runtime. D3 rejected all 36 span requests with HTTP 422. See [model notes](MODELS.md) for the additional pinned models. The Jev endpoint returned HTTP 400 on all 36 span cases. Its guardrails score includes those failures. Check the per-task breakdown before choosing a model.
 
 The cases and labels were AI-authored without independent human adjudication. Paired cases are correlated and many tasks are small. Treat small gaps cautiously. Validate on representative traffic before deployment. This pilot replaces the [earlier evaluation](https://github.com/openguardrails/OpenGuardrailsBench/tree/280635cdbe61c7f5732b6bb10154e89b42b162ba) and its scores are not comparable.
 
@@ -95,7 +109,7 @@ The cases and labels were AI-authored without independent human adjudication. Pa
 
 ## Reproduce a published score
 
-The [HF run files](https://huggingface.co/datasets/openguardrails/OpenGuardrailsBench/tree/main/runs) contain sanitized case-level predictions, final permission risks, error categories and timing. Join on case ID to examine failures. The example below recalculates Ngila's score without model access. Other run directories are d3, jev, qwen and qwen-chat.
+The [HF run files](https://huggingface.co/datasets/openguardrails/OpenGuardrailsBench/tree/main/runs) contain sanitized case-level predictions, final permission risks, error categories and timing. Join on case ID to examine failures. The example below recalculates Ngila's score without model access. Run directories ending in -actions and -external contain the independent tests.
 
 ```bash
 mkdir -p work/audit

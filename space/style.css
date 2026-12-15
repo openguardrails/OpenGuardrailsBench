@@ -265,3 +265,28 @@ article h2 {
     margin: 0 18px 0 0;
   }
 }
+
+#pairs button,
+#outside button {
+  color: #006951;
+  font-variant-numeric: tabular-nums;
+  padding: 3px;
+  text-decoration: underline dotted;
+  text-underline-offset: 4px;
+}
+#pairs,
+#outside {
+  font-size: 14px;
+}
+#pairs td,
+#outside td {
+  padding-block: 12px;
+}
+#pairs .score,
+#outside .score {
+  font-size: 17px;
+}
+.bar a {
+  color: #006951;
+  font-size: 14px;
+}

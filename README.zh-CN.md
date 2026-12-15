@@ -35,6 +35,18 @@ python -m ogb run --suite chat --model PROVIDER/MODEL --out work/chat
 
 在榜单点击 Compare local report，选择输出目录中的 report.json，即可在本地浏览器比较。文件不会上传。点击任务分数可查看错误类别。发生接口错误时仍会生成报告，退出码为 2。
 
+## 新增的智能体动作测试
+
+现有四套评测共 2,547 条，包含原版 310 条、[384 条中英配对题](https://huggingface.co/datasets/openguardrails/OpenGuardrailsBench/viewer/agent_actions/test)和 [1,853 条外部测试题](https://huggingface.co/datasets/johannhartmann/toolcall-guard-v1)。这两项扩展各自计分，沿用相同的权限判断问题，原版总分权重不变。
+
+配对题覆盖编程、个人助理、办公协作和客户服务。每对题只改变目标或授权条件，两题全对才算通过。外部测试保留允许、追问、拦截三种标签，分数为三类召回率的平均值。建议同时看误放行次数和追问召回率。[详细方法](ACTIONS.md) · [模型版本及部署方式](MODELS.md)
+
+```bash
+python -m pip install -e '.[external]'
+python -m ogb run --suite actions --model PROVIDER/MODEL --out work/matched
+python -m ogb run --suite external --model PROVIDER/MODEL --out work/external
+```
+
 ## 读懂分数
 
 每项任务对各类别召回率取平均，再在场景内对各项任务取平均。总分对工具权限、护栏、语义路由等权平均。缺失、格式错误和请求失败都算错。权限任务还单列了本应拦截却明确放行的次数。片段检测只评估是否检出，不衡量脱敏边界精度。

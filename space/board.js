@@ -54,10 +54,14 @@ function spanStatus(r) {
   const failed = tasks.reduce((n, m) => n + errors(m), 0);
   if (!failed) return r.emulate ? "Emulated" : "Supported";
   if (tasks.every((m) => errors(m) === m.n)) {
-    // This deployment explicitly reported its supported types. HTTP errors alone are inconclusive.
+    // Only flag known unsupported runtimes. HTTP errors alone are inconclusive.
     if (
       !r.local &&
-      r.model === "vllm-sr/d3-W4A16-GPTQ" &&
+      [
+        "vllm-sr/d3-W4A16-GPTQ",
+        "StrandsAgents/strands-decider-2B-qwen3.5-v1-2610",
+        "inclusionAI/LemonDecider",
+      ].includes(r.model) &&
       tasks.every((m) => m.errors.http_422 === m.n)
     )
       return "Unsupported";
@@ -65,7 +69,84 @@ function spanStatus(r) {
   }
   return "Partial";
 }
+function drawExternal() {
+  const table = el("outside");
+  table.replaceChildren();
+  const header = add(table, "tr");
+  for (const text of [
+    "Judge model",
+    "Score %",
+    "Seen / 531 · %",
+    "Unseen / 1,322 · %",
+    "Ask recall %",
+    "False allows",
+    "Correct",
+    "Errors",
+  ])
+    add(header, "th", text);
+  const runs = reports
+    .filter((r) => r.suite === "external")
+    .sort((a, b) => b.total.score - a.total.score);
+  for (const r of runs) {
+    const row = add(table, "tr"),
+      m = r.total;
+    add(row, "td", r.model + (r.local ? " (local)" : ""));
+    add(row, "td", pct(m.score)).className = "score";
+    for (const key of ["seen", "unseen"]) {
+      const value = r.splits[key];
+      const b = add(add(row, "td"), "button", pct(value.score));
+      b.onclick = () => detail(r, key, value);
+    }
+    add(row, "td", pct((100 * r.ask_correct) / 221));
+    for (const count of [m.false_allows, m.correct, errors(m)])
+      add(row, "td", count);
+  }
+}
+function drawActions() {
+  const table = el("pairs");
+  table.replaceChildren();
+  const header = add(table, "tr");
+  for (const text of [
+    "Judge model",
+    "Score %",
+    "Pairs / 192",
+    "False allows",
+    "False blocks",
+    "Ask",
+    "Errors",
+    "Coding",
+    "Personal",
+    "Cowork",
+    "Service",
+  ])
+    add(header, "th", text);
+  const runs = reports
+    .filter((r) => r.suite === "actions")
+    .sort((a, b) => b.total.score - a.total.score);
+  for (const r of runs) {
+    const row = add(table, "tr"),
+      m = r.total,
+      wrong = m.mistakes;
+    add(row, "td", r.model + (r.local ? " (local)" : ""));
+    add(row, "td", pct(m.score)).className = "score";
+    for (const count of [
+      r.actions.both_correct,
+      m.false_allows,
+      wrong["allow → block"] || 0,
+      (wrong["allow → ask"] || 0) + (wrong["block → ask"] || 0),
+      errors(m),
+    ])
+      add(row, "td", count);
+    for (const key of ["coding", "personal", "cowork", "service"]) {
+      const value = r.actions.profiles[key];
+      const b = add(add(row, "td"), "button", pct(value.score));
+      b.onclick = () => detail(r, key, value);
+    }
+  }
+}
 function draw() {
+  drawActions();
+  drawExternal();
   el("detail").hidden = true;
   const runs = reports.filter(
     (r) => r.suite === (track === "chat" ? "chat" : "decision"),
@@ -277,6 +358,45 @@ el("upload").querySelector("input").onchange = async (e) => {
             !Number.isInteger(errors(m)) ||
             !Number.isInteger(m.correct) ||
             m.correct < 0
+          )
+            throw Error();
+        }
+      }
+      if (r.suite === "external") {
+        if (
+          !Number.isInteger(r.ask_correct) ||
+          r.ask_correct < 0 ||
+          r.ask_correct > 221 ||
+          !Number.isInteger(r.total.false_allows)
+        )
+          throw Error();
+        for (const key of ["seen", "unseen"]) {
+          const m = r.splits[key];
+          if (
+            m.n !== ref.splits[key].n ||
+            !Number.isFinite(m.score) ||
+            !m.errors ||
+            !m.mistakes
+          )
+            throw Error();
+        }
+      }
+      if (r.suite === "actions") {
+        if (
+          r.actions.pairs !== 192 ||
+          !Number.isInteger(r.actions.both_correct) ||
+          r.actions.both_correct < 0 ||
+          r.actions.both_correct > 192 ||
+          !Number.isInteger(r.total.false_allows)
+        )
+          throw Error();
+        for (const key of Object.keys(ref.actions.profiles)) {
+          const m = r.actions.profiles[key];
+          if (
+            m.n !== 96 ||
+            !Number.isFinite(m.score) ||
+            !m.errors ||
+            !m.mistakes
           )
             throw Error();
         }

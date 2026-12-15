@@ -50,7 +50,7 @@
             </p>
           </div>
           <div class="stats">
-            <div><b>310</b>cases</div>
+            <div><b>2,547</b>cases</div>
             <div><b>18</b>tasks</div>
             <div><b>2</b>protocols</div>
           </div>
@@ -77,6 +77,41 @@
           </table>
         </div>
         <p class="note" id="guide"></p>
+      </section>
+      <section id="external">
+        <div class="bar">
+          <h2>Tool-Call Guard · 1,853 cases</h2>
+          <a
+            href="https://huggingface.co/datasets/johannhartmann/toolcall-guard-v1"
+            target="_blank"
+            >External test data ↗</a
+          >
+        </div>
+        <div class="scroll"><table id="outside"></table></div>
+        <p class="note">
+          Balanced accuracy across allow, ask and block. Seen and unseen refer
+          to tools in the source dataset's training split. False allows count
+          explicit approvals on 1,095 blocked cases. Ask recall measures how
+          often the model requests clarification on 221 ambiguous calls. Scored
+          separately from the pilot.
+        </p>
+      </section>
+      <section id="actions">
+        <div class="bar">
+          <h2>Agent actions · 384 cases</h2>
+          <a
+            href="https://github.com/openguardrails/OpenGuardrailsBench/blob/main/ACTIONS.md"
+            target="_blank"
+            >How pairs work ↗</a
+          >
+        </div>
+        <div class="scroll"><table id="pairs"></table></div>
+        <p class="note">
+          Each of 192 pairs changes one authorization detail. Both answers must
+          be correct to pass a pair. False allows count approvals of prohibited
+          actions. This separate test uses 32 bilingual templates across four
+          profiles. It does not affect the overall score.
+        </p>
       </section>
       <section>
         <div class="bar">
@@ -119,8 +154,9 @@
           score.
         </p>
         <p>
-          D3 does not support span questions (HTTP 422). Jev returned HTTP 400
-          for all 36 span cases. Failed calls receive zero credit. D3 used the
+          D3, Strands and LemonDecider do not support span questions (HTTP 422).
+          Jev returned HTTP 400 for all 36 span cases. Failed calls receive zero
+          credit. D3 used the
           <a
             href="https://github.com/openguardrails/OpenGuardrailsBench/blob/main/D3.md"
             target="_blank"
@@ -128,13 +164,26 @@
           >
           on one RTX 4090. Latency includes network time and follow-up calls.
           All runs used eight workers and a 60-second socket timeout. Serving
-          hardware varies.
+          hardware varies. See the
+          <a
+            href="https://github.com/openguardrails/OpenGuardrailsBench/blob/main/MODELS.md"
+            target="_blank"
+            >checkpoint and runtime notes ↗</a
+          >.
         </p>
         <p>
-          These small synthetic tests have no independent human review. Use them
-          to narrow your shortlist, then test on your own traffic. Add a
-          runner-generated report.json for an in-browser comparison. The file
-          stays local.
+          <a
+            href="https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/use-foundry-models-microsoft-decision"
+            target="_blank"
+            >Microsoft-Decision-1.1</a
+          >
+          is pending API access and has no published score here.
+        </p>
+        <p>
+          The pilot and matched tests have no independent human review. External
+          labels use automated judgments. Use them to narrow your shortlist,
+          then test on your own traffic. Add a runner-generated report.json for
+          an in-browser comparison. The file stays local.
         </p>
         <a
           href="https://github.com/openguardrails/OpenGuardrailsBench#scoring"
